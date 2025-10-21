@@ -1,0 +1,17 @@
+// 20251021142422-create-brands.js
+'use strict';
+
+/** @type {import('sequelize-cli').Migration} */
+module.exports = {
+  async up (queryInterface, Sequelize) {
+    await queryInterface.createTable('brands', {
+      id: { type: Sequelize.BIGINT.UNSIGNED, autoIncrement: true, primaryKey: true },
+      name: { type: Sequelize.STRING(30) },
+      decription: { type: Sequelize.STRING(200) } // (sic)
+    });
+  },
+
+  async down (queryInterface) {
+    await queryInterface.dropTable('brands');
+  }
+};

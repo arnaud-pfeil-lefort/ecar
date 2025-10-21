@@ -2,9 +2,9 @@
   "development": {
     "username": "admin",
     "password": "admin",
-    "database": "first_api",
+    "database": "ecar_db",
     "host": "127.0.0.1",
-    "dialect": "mariadb"
+    "dialect": "mysql"
   },
   "test": {
     "username": "root",
