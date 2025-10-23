@@ -1,39 +1,38 @@
 import { DataTypes, Model } from "sequelize";
-import { sequelize } from "./index.js";
+import { sequelize } from "../utils/db.js";
 
 export class Engine extends Model {}
 
 Engine.init({
     id: {
-        type: DataTypes.INTEGER.UNSIGNED,
+        type: DataTypes.BIGINT.UNSIGNED,
         primaryKey: true,
         autoIncrement: true
     },
     capacity: {
-        type: DataTypes.FLOAT.UNSIGNED,
+        type: DataTypes.DECIMAL(3,1),
         allowNull: false,
-        validate: { isFloat: { msg: "Capacity must be a number" }, min: { args: [0], msg: "Capacity must be a positive number" } }
+        validate: { isDecimal: { msg: "capacity must be a decimal number" }, min: { args: [0], msg: "capacity must be positive" } }
     },
     power: {
-        type: DataTypes.INTEGER.UNSIGNED,
+        type: DataTypes.BIGINT.UNSIGNED,
         allowNull: false,
-        validate: { isInt: { msg: "Power must be an integer" }, min: { args: [0], msg: "Power must be a positive number" } }
+        validate: { isInt: { msg: "power must be an integer" }, min: { args: [0], msg: "power must be positive" } }
     },
     torque: {
-        type: DataTypes.INTEGER.UNSIGNED,
+        type: DataTypes.BIGINT.UNSIGNED,
         allowNull: false,
-        validate: { isInt: { msg: "Torque must be an integer" }, min: { args: [0], msg: "Torque must be a positive number" } }
+        validate: { isInt: { msg: "torque must be an integer" }, min: { args: [0], msg: "torque must be positive" } }
     },
     energy: {
-        enum: ["petrol", "diesel", "electric", "hybrid", "other"],
-        type: DataTypes.ENUM,
+        type: DataTypes.ENUM('essence','diesel','hybrid','electric','other'),
         allowNull: false,
-        validate: { isIn: { args: [["petrol", "diesel", "electric", "hybrid", "other"]], msg: "Energy must be one of: petrol, diesel, electric, hybrid or other" } }
+        validate: { isIn: { args: [['essence','diesel','hybrid','electric','other']], msg: "energy must be one of: essence, diesel, hybrid, electric, other" } }
     }
 }, {
     sequelize,
     tableName: "engines",
     modelName: "Engine",
-    timestamps: true
+    timestamps: false
 });
 export default Engine;

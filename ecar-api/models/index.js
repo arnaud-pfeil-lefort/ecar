@@ -1,36 +1,5 @@
-import { Sequelize } from 'sequelize';
-import dotenv from 'dotenv';
-
-dotenv.config();
-
-const {
-  DB_NAME,
-  DB_USER,
-  DB_PASSWORD,
-  DB_HOST,
-  DB_PORT
-} = process.env;
-
-export const sequelize = new Sequelize(
-  DB_NAME,
-  DB_USER,
-  DB_PASSWORD,
-  {
-    host: DB_HOST,
-    port: DB_PORT,
-    dialect: 'mysql',
-    logging: false
-  }
-);
-
-export async function initDB() {
-  await sequelize.authenticate();
-  console.log('Database connection has been established successfully.');
-}
-
 // Import models and register associations
 import Engine from './engine.model.js';
-import Animal from './animal.model.js';
 import User from './users.model.js';
 import PostImage from './post_images.model.js';
 import Car from './cars.model.js';
@@ -94,7 +63,6 @@ UserFavorite.belongsTo(Article, { foreignKey: 'id_article', targetKey: 'id' });
 
 export {
   Engine,
-  Animal,
   User,
   PostImage,
   Car,
@@ -107,47 +75,3 @@ export {
   OrderDetail,
   UserFavorite
 };
-
-// 'use strict';
-
-// const fs = require('fs');
-// const path = require('path');
-// const Sequelize = require('sequelize');
-// const process = require('process');
-// const basename = path.basename(__filename);
-// const env = process.env.NODE_ENV || 'development';
-// const config = require(__dirname + '/../config/config.json')[env];
-// const db = {};
-
-// let sequelize;
-// if (config.use_env_variable) {
-//   sequelize = new Sequelize(process.env[config.use_env_variable], config);
-// } else {
-//   sequelize = new Sequelize(config.database, config.username, config.password, config);
-// }
-
-// fs
-//   .readdirSync(__dirname)
-//   .filter(file => {
-//     return (
-//       file.indexOf('.') !== 0 &&
-//       file !== basename &&
-//       file.slice(-3) === '.js' &&
-//       file.indexOf('.test.js') === -1
-//     );
-//   })
-//   .forEach(file => {
-//     const model = require(path.join(__dirname, file))(sequelize, Sequelize.DataTypes);
-//     db[model.name] = model;
-//   });
-
-// Object.keys(db).forEach(modelName => {
-//   if (db[modelName].associate) {
-//     db[modelName].associate(db);
-//   }
-// });
-
-// db.sequelize = sequelize;
-// db.Sequelize = Sequelize;
-
-// module.exports = db;
