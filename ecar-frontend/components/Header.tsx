@@ -16,7 +16,7 @@ const styles = StyleSheet.create({
           header: {
               height: "auto",
               paddingHorizontal: 24,
-              marginTop: 75,
+              marginTop: 85,
               flexDirection: "column",
               alignItems: "center",
             },
