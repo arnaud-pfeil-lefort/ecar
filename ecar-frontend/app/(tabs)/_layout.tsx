@@ -3,6 +3,7 @@ import TabIcon from "@/components/TabIcon";
 import { useState } from "react";
 import { LinearGradient } from "expo-linear-gradient";
 import { View, StyleSheet } from 'react-native';
+import theme from "@/styles/theme";
 
 export default function TabsLayout() {
   const [activeTabIndex, setActiveTabIndex] = useState(0);
@@ -43,7 +44,7 @@ export default function TabsLayout() {
 
       <LinearGradient
         // mostly opaque beige/pale color at bottom, fading to transparent at top
-        colors={["rgba(246,237,237,0)", "rgba(245, 235, 221,0.8)", "rgba(245, 235, 221,1)", "rgba(245, 235, 221,1)"]}
+        colors={["rgba(253, 253, 247, 0)", "rgba(253, 253, 247, 0.8)", "rgba(253, 253, 247, 1)", "rgba(253, 253, 247, 1)"]}
         locations={[0, 0.4, 0.7, 1]}
         start={[0, 0]}
         end={[0, 1]}

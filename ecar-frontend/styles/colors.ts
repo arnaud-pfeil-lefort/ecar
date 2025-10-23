@@ -2,14 +2,13 @@
 // TODO: Update color palette later to match e-car branding
 export const colors = {
 
-	primary: '#8B6B4F',
-	secondary: '#F6EDED',
-	success: '#B8C2A5',
-	surface: '#F5EBDD',
-	muted: '#DAD2C4',
-	onPrimary: '#FAF6F0',
-	onSurface: '#5c432cff',
-	error: '#FF6B6B',
+	primary_bg: '#FDFDF7',
+	secondary_bg: '#f4f2e8ff',
+	primary_text: '#2E2E2E',
+	secondary_text: '#1B1B1B',
+	primary_red: '#E63946',
+	secondary_red: '#FF6F61',
+	third_red: '#fb8b81ff',
 } as const;
 
 export type ColorKey = keyof typeof colors;
