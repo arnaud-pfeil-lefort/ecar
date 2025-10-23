@@ -35,9 +35,9 @@ User.init({
             isArray(value) { if (value != null && !Array.isArray(value)) throw new Error('Roles must be a JSON array'); }
         }
     },
-    adress: {
+    address: {
         type: DataTypes.STRING(100),
-        validate: { len: { args: [0, 100], msg: "Adress must be at most 100 characters" } }
+        validate: { len: { args: [0, 100], msg: "Address must be at most 100 characters" } }
     }
 }, {
     sequelize,

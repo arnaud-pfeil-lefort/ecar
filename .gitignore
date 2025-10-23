@@ -45,6 +45,9 @@
 !.env.example
 !.env.*.example
 
+# Local Sequelize config (may contain DB credentials)
+ecar-api/config/config.json
+
 # OS junk
 **/.DS_Store
 **/Thumbs.db
@@ -90,3 +93,4 @@
 # - package-lock.json
 # - yarn.lock
 # - pnpm-lock.yaml
+
