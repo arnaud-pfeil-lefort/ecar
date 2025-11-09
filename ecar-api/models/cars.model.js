@@ -53,9 +53,9 @@ Car.init({
         type: DataTypes.BIGINT.UNSIGNED,
         validate: { isInt: { msg: 'id_model must be an integer' }, min: { args: [1], msg: 'id_model must be positive' } }
     },
-    engine: {
+    id_engine: {
         type: DataTypes.BIGINT.UNSIGNED,
-        validate: { isInt: { msg: 'engine must be an integer' }, min: { args: [1], msg: 'engine must be positive' } }
+        validate: { isInt: { msg: 'id_engine must be an integer' }, min: { args: [1], msg: 'id_engine must be positive' } }
     }
 }, {
     sequelize,

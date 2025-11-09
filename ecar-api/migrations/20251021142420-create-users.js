@@ -9,6 +9,7 @@ module.exports = {
       email: { type: Sequelize.STRING(55) },
       password: { type: Sequelize.STRING(55) },
       created_at: { type: Sequelize.DATE },
+      updated_at: { type: Sequelize.DATE },
       profile_image: { type: Sequelize.STRING(255) },
       roles: { type: Sequelize.JSON }, // json_array
       address: { type: Sequelize.STRING(100) } // (sic)

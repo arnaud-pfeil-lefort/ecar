@@ -17,14 +17,6 @@ Post.init({
         type: DataTypes.STRING(255),
         validate: { len: { args: [0, 255], msg: 'description must be at most 255 characters' } }
     },
-    created_at: {
-        type: DataTypes.DATE,
-        validate: { isDate: { msg: 'created_at must be a valid date' } }
-    },
-    updated_at: {
-        type: DataTypes.DATE,
-        validate: { isDate: { msg: 'updated_at must be a valid date' } }
-    },
     is_feature: {
         type: DataTypes.BOOLEAN
     },
@@ -39,6 +31,7 @@ Post.init({
     sequelize,
     tableName: "posts",
     modelName: "Post",
-    timestamps: false
+    timestamps: true,
+    underscored: true
 });
 export default Post;

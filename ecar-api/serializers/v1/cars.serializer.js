@@ -12,7 +12,7 @@ export function serializeCar(car) {
         doors_amount: car.doors_amount,
         places_amount: car.places_amount,
         id_model: car.id_model,
-        engine: car.engine
+        id_engine: car.id_engine
     };
 }
 

@@ -13,14 +13,6 @@ Article.init({
         type: DataTypes.ENUM('car','accessory'),
         validate: { isIn: { args: [['car','accessory']], msg: 'article_type must be either car or accessory' } }
     },
-    created_at: {
-        type: DataTypes.DATE,
-        validate: { isDate: { msg: 'created_at must be a valid date' } }
-    },
-    updated_at: {
-        type: DataTypes.DATE,
-        validate: { isDate: { msg: 'updated_at must be a valid date' } }
-    },
     stock: {
         type: DataTypes.BIGINT.UNSIGNED,
         validate: { isInt: { msg: 'stock must be an integer' }, min: { args: [0], msg: 'stock must be positive' } }
@@ -41,6 +33,8 @@ Article.init({
     sequelize,
     tableName: "articles",
     modelName: "Article",
-    timestamps: false
+    // Use Sequelize-managed timestamps (created_at, updated_at) with snake_case
+    timestamps: true,
+    underscored: true
 });
 export default Article;

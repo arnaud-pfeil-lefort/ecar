@@ -1,4 +1,5 @@
 import express from 'express';
+
 import * as usersCtrl from '../../controllers/users.controller.js';
 import * as postsCtrl from '../../controllers/posts.controller.js';
 import * as postImagesCtrl from '../../controllers/post_images.controller.js';

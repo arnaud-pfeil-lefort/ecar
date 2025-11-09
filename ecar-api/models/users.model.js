@@ -21,10 +21,6 @@ User.init({
         type: DataTypes.STRING(255),
         validate: { len: { args: [6, 255], msg: "Password must be at least 6 characters" } }
     },
-    created_at: {
-        type: DataTypes.DATE,
-        defaultValue: DataTypes.NOW
-    },
     profile_image: {
         type: DataTypes.STRING(255),
         validate: { isUrl: { msg: "Profile image must be a valid URL" } }
@@ -43,6 +39,7 @@ User.init({
     sequelize,
     tableName: "users",
     modelName: "User",
-    timestamps: false
+    timestamps: true,
+    underscored: true
 });
 export default User;

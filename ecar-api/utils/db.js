@@ -20,6 +20,9 @@ export const sequelize = new Sequelize(
     port: DB_PORT,
     dialect: 'mysql',
     logging: false,
+    define: {
+      underscored: true
+    }
   }
 );
 
