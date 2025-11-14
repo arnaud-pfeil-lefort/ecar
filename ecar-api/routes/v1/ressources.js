@@ -1,4 +1,6 @@
 import express from 'express';
+import cors from 'cors';
+
 import * as usersCtrl from '../../controllers/users.controller.js';
 import * as postsCtrl from '../../controllers/posts.controller.js';
 import * as postImagesCtrl from '../../controllers/post_images.controller.js';
@@ -13,6 +15,8 @@ import * as userFavoritesCtrl from '../../controllers/user_favorites.controller.
 import * as enginesCtrl from '../../controllers/engines.controller.js';
 
 const router = express.Router();
+router.use(cors());
+
 
 // Users
 router.get('/users', usersCtrl.getUsers);

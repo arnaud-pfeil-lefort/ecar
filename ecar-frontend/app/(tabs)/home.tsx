@@ -1,10 +1,12 @@
 import { useFonts } from '@/hooks/useFonts';
-import React, { useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { StyleSheet, FlatList, View, Dimensions, Text } from 'react-native';
 import CarWireframe from '@/components/CarWireframe';
 import theme from '@/styles/theme';
 import Header from '@/components/Header';
 import { Ionicons } from '@expo/vector-icons';
+
+import { CallApi } from '../../ecar-backend/call-api.ts';
 
 const { height } = Dimensions.get('window');
 
@@ -17,9 +19,22 @@ const TEST_CARS: Array<any> = [
     { id: '5', type: 'car', name: 'Volkswagen ID.3', price: '34 200 €', imageUri: 'https://placehold.co/1000x1800/png?text=VW+ID.3' },
 ];
 
+
+
+
 export default function HomeScreen() {
+
     const fontsLoaded = useFonts();
     const flatListRef = useRef<FlatList>(null);
+
+    useEffect(() => {
+        (async () => {
+            const cars = await CallApi('cars');
+            console.log('cars from api =>', cars);
+        })();
+        }, []);
+
+    
 
     if (!fontsLoaded) return null;
 
@@ -27,6 +42,8 @@ export default function HomeScreen() {
             // index 1 is the first car because index 0 is welcome
             flatListRef.current?.scrollToIndex({ index: 1, animated: true });
         };
+
+        
 
         const renderItem = ({ item }: { item: any; index: number }) => {
             if (item.type === 'welcome') {

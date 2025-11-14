@@ -7,7 +7,7 @@ export function serializeCar(car) {
         type: car.type,
         gearbox: car.gearbox,
         kilometers: car.kilometers,
-        Critair: car.Critair,
+        critair: car.critair,
         state: car.state,
         doors_amount: car.doors_amount,
         places_amount: car.places_amount,
