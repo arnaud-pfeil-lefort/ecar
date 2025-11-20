@@ -12,12 +12,15 @@ export default function TabsLayout() {
     <View style={styles.container}>
       <Tabs screenOptions={{
           tabBarStyle: { 
-            backgroundColor: "transparent",
+            backgroundColor: theme.colors.secondary_bg,
+            paddingTop: 10,
+            paddingLeft: 20,
+            paddingRight: 20,
             position: 'absolute',
             borderTopWidth: 0,
-            elevation: 0,
             zIndex: 10,
-            height: 72,
+            height: 80,
+            boxShadow: '0px -4px 10px rgba(0, 0, 0, 0.1)',
           },
           tabBarShowLabel: false,
           headerShown: false,
@@ -42,28 +45,22 @@ export default function TabsLayout() {
         <Tabs.Screen name="profile" options={{tabBarIcon: ({ focused, size }) => <TabIcon name={focused ? "person" : "person-outline"} size={size} focused={focused} tabIndex={4} activeTabIndex={activeTabIndex} />,}} />
       </Tabs>
 
-      <LinearGradient
-        // mostly opaque beige/pale color at bottom, fading to transparent at top
-        colors={["rgba(253, 253, 247, 0)", "rgba(253, 253, 247, 0.8)", "rgba(253, 253, 247, 1)", "rgba(253, 253, 247, 1)"]}
-        locations={[0, 0.4, 0.7, 1]}
-        start={[0, 0]}
-        end={[0, 1]}
-        style={styles.tabGradient}
-        pointerEvents="none"
-      />
+      
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
-  tabGradient: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    bottom: 0,
-    height: 140,
-    zIndex: 0,
-    elevation: 0,
-  },
+  shadow: {
+    backgroundColor: '#fff',
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: -8,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 10,
+    elevation: 5,
+  }
 });
