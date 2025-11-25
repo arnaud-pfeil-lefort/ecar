@@ -6,7 +6,7 @@ import theme from '@/styles/theme';
 import Header from '@/components/Header';
 import { Ionicons } from '@expo/vector-icons';
 
-import { CallApi } from '../../ecar-backend/call-api.ts';
+//import { CallApi } from '../../ecar-backend/call-api.ts';
 
 const { height } = Dimensions.get('window');
 
@@ -27,12 +27,12 @@ export default function HomeScreen() {
     const fontsLoaded = useFonts();
     const flatListRef = useRef<FlatList>(null);
 
-    useEffect(() => {
-        (async () => {
-            const cars = await CallApi('cars');
-            console.log('cars from api =>', cars);
-        })();
-        }, []);
+    // useEffect(() => {
+    //     (async () => {
+    //         const cars = await CallApi('cars');
+    //         console.log('cars from api =>', cars);
+    //     })();
+    //     }, []);
 
     
 
