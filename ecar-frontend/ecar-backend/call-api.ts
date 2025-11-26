@@ -23,7 +23,7 @@ async function CallApi(content: string, id?: number | string) {
 
 
 
-const res = (await CallApi("cars")) as CarsResponse;
+// const res = (await CallApi("cars")) as CarsResponse;
 
 // for (const car of res.data) {
 //     let article = await CallApi("articles", car.id) as Article;
@@ -41,10 +41,10 @@ const res = (await CallApi("cars")) as CarsResponse;
 //     console.log(articleItem.data.price, model.data.name);
 // }
 
-let car: { data: Car } = await CallApi("cars",9) as { data: Car };
-let article: { data: Article } = await CallApi("articles", car.data.id) as { data: Article };
-let model : { data: Model } = await CallApi("models", car.data.id_model!) as { data: Model };
-console.log(car.data.id, car.data.color, model.data.name, article.data.price);
-console.log(car.data.id, car.data.color);
+// let car: { data: Car } = await CallApi("cars",9) as { data: Car };
+// let article: { data: Article } = await CallApi("articles", car.data.id) as { data: Article };
+// let model : { data: Model } = await CallApi("models", car.data.id_model!) as { data: Model };
+// console.log(car.data.id, car.data.color, model.data.name, article.data.price);
+// console.log(car.data.id, car.data.color);
 
 export { CallApi };

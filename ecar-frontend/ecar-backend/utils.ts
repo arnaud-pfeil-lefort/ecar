@@ -12,9 +12,11 @@ export async function getCars() {
         const modelName = car.id_model ? (await CallApi("models", car.id_model)).data.name: "";
         const brandName = car.id_model ? (await CallApi("brands", (await CallApi("models", car.id_model)).data.id_brand)).data.name: "";
         const engineInfo = car.engine ? (await CallApi("engines", car.engine)).data : null;
+        const name = brandName + " " + modelName;
 
         enrichedCars.push({
             id: car.id,
+            name: name,
             color: car.color,
             type: car.type,
             gearbox: car.gearbox,

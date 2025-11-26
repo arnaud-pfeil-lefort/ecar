@@ -6,18 +6,15 @@ import theme from '@/styles/theme';
 import Header from '@/components/Header';
 import { Ionicons } from '@expo/vector-icons';
 
-//import { CallApi } from '../../ecar-backend/call-api.ts';
+import { getCars } from '../../ecar-backend/utils.ts';
+import { get } from 'react-native/Libraries/TurboModule/TurboModuleRegistry';
 
 const { height } = Dimensions.get('window');
 
-const TEST_CARS: Array<any> = [
-    { id: 'welcome', type: 'welcome' },
-    { id: '1', type: 'car', name: 'Peugeot 208', price: '19 990 €', imageUri: 'https://placehold.co/1000x1800/png?text=Peugeot+208' },
-    { id: '2', type: 'car', name: 'Renault Clio', price: '17 500 €', imageUri: 'https://placehold.co/1000x1800/png?text=Renault+Clio' },
-    { id: '3', type: 'car', name: 'Tesla Model 3', price: '42 990 €', imageUri: 'https://placehold.co/1000x1800/png?text=Tesla+Model+3' },
-    { id: '4', type: 'car', name: 'BMW i3', price: '29 000 €', imageUri: 'https://placehold.co/1000x1800/png?text=BMW+i3' },
-    { id: '5', type: 'car', name: 'Volkswagen ID.3', price: '34 200 €', imageUri: 'https://placehold.co/1000x1800/png?text=VW+ID.3' },
+const TEST_CARS: any[] = [
+    { id: 'welcome', type: 'welcome' }
 ];
+
 
 
 
@@ -27,12 +24,20 @@ export default function HomeScreen() {
     const fontsLoaded = useFonts();
     const flatListRef = useRef<FlatList>(null);
 
-    // useEffect(() => {
-    //     (async () => {
-    //         const cars = await CallApi('cars');
-    //         console.log('cars from api =>', cars);
-    //     })();
-    //     }, []);
+   
+    (async () => {
+        const cars = await getCars();
+        cars.forEach((car: any, index: number) => {
+            TEST_CARS.push({
+                id: String(car.id),
+                type: "car",
+                name: car.name,
+                price: car.price,
+                imageUri: "https://placehold.co/1000x1800/png?text=VW+ID.3"
+            });
+        });
+    })();
+
 
     
 
@@ -62,7 +67,7 @@ export default function HomeScreen() {
                 );
             }
 
-            return <CarWireframe name={item.name} price={item.price} imageUri={item.imageUri} />;
+            return <CarWireframe name={item.name} price={String(item.price)} imageUri={'https://placehold.co/1000x1800/png?text=VW+ID.3'} />;
         };
 
         return (
