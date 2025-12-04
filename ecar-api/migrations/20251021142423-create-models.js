@@ -14,7 +14,8 @@ module.exports = {
         onUpdate: 'CASCADE',
         onDelete: 'RESTRICT'
       },
-      available_colors: { type: Sequelize.JSON }
+      available_colors: { type: Sequelize.JSON },
+      images: { type: Sequelize.JSON }
     });
   },
 

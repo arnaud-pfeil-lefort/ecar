@@ -29,6 +29,14 @@ CarModel.init({
             }
         } }
     },
+    images: { // Example of a JSON array [ "url1", "url2", ... ]
+        type: DataTypes.JSON,
+        validate: { isJsonArray(value) {
+            if (!Array.isArray(value)) {
+                throw new Error('images must be a JSON array');
+            }
+        } }
+    }
 }, {
     sequelize,
     tableName: "models",

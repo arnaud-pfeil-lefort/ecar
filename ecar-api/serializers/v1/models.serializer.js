@@ -4,7 +4,8 @@ export function serializeModel(m) {
         name: m.name,
         phase: m.phase,
         id_brand: m.id_brand,
-        available_colors: m.available_colors
+        available_colors: m.available_colors,
+        images: m.images
     };
 }
 

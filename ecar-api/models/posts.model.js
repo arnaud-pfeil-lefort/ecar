@@ -26,6 +26,14 @@ Post.init({
     id_article: {
         type: DataTypes.BIGINT.UNSIGNED,
         validate: { isInt: { msg: 'id_article must be an integer' }, min: { args: [1], msg: 'id_article must be positive' } }
+    },
+    images: {
+        type: DataTypes.JSON,
+        validate: { isJsonArray(value) {
+            if (!Array.isArray(value)) {
+                throw new Error('images must be a JSON array');
+            }
+        } }
     }
 }, {
     sequelize,

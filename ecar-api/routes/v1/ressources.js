@@ -2,7 +2,6 @@ import express from 'express';
 
 import * as usersCtrl from '../../controllers/v1/users.controller.js';
 import * as postsCtrl from '../../controllers/v1/posts.controller.js';
-import * as postImagesCtrl from '../../controllers/v1/post_images.controller.js';
 import * as carsCtrl from '../../controllers/v1/cars.controller.js';
 import * as brandsCtrl from '../../controllers/v1/brands.controller.js';
 import * as modelsCtrl from '../../controllers/v1/models.controller.js';
@@ -24,11 +23,6 @@ router.post('/users', usersCtrl.createUser);
 router.get('/posts', postsCtrl.getPosts);
 router.get('/posts/:id', postsCtrl.getPost);
 router.post('/posts', postsCtrl.createPost);
-
-// Post images
-router.get('/post_images', postImagesCtrl.getPostImages);
-router.get('/post_images/:id', postImagesCtrl.getPostImage);
-router.post('/post_images', postImagesCtrl.createPostImage);
 
 // Cars
 router.get('/cars', carsCtrl.getCars);

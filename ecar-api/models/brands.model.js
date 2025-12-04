@@ -13,9 +13,13 @@ Brand.init({
         type: DataTypes.STRING(30),
         validate: { len: { args: [1, 30], msg: 'name must be between 1 and 30 characters' } }
     },
-    decription: {
+    description: {
         type: DataTypes.STRING(200),
-        validate: { len: { args: [0, 200], msg: 'decription must be at most 200 characters' } }
+        validate: { len: { args: [0, 200], msg: 'description must be at most 200 characters' } }
+    },
+    logo: {
+        type: DataTypes.STRING(255),
+        validate: { len: { args: [0, 255], msg: 'logo must be at most 255 characters' } }
     }
 }, {
     sequelize,
