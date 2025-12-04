@@ -12,9 +12,8 @@ Article.init(
       autoIncrement: true,
     },
     article_type: {
-      type: DataTypes.ENUM("car", "accessory"),
-      allowNull: false,
-      validate: { isIn: { args: [["car", "accessory"]], msg: "article_type must be either car or accessory" } },
+        type: DataTypes.ENUM('car','accessory'),
+        validate: { isIn: { args: [['car','accessory']], msg: 'article_type must be either car or accessory' } }
     },
     stock: {
       type: DataTypes.BIGINT,
@@ -31,11 +30,8 @@ Article.init(
     sequelize,
     tableName: "articles",
     modelName: "Article",
+    // Use Sequelize-managed timestamps (created_at, updated_at) with snake_case
     timestamps: true,
-    createdAt: "created_at",
-    updatedAt: "updated_at",
-    underscored: true,
-  }
-);
-
+    underscored: true
+});
 export default Article;

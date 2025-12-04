@@ -15,8 +15,7 @@ module.exports = {
       },
       name: { type: Sequelize.STRING(55) },
       slug: { type: Sequelize.STRING(55) },
-      description: { type: Sequelize.STRING(55) },
-      image: { type: Sequelize.JSON } // json array d'URLs
+      description: { type: Sequelize.STRING(55) }
     });
   },
 

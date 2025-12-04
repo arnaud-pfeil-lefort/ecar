@@ -20,6 +20,22 @@ CarModel.init({
     id_brand: {
         type: DataTypes.BIGINT.UNSIGNED,
         validate: { isInt: { msg: 'id_brand must be an integer' }, min: { args: [1], msg: 'id_brand must be positive' } }
+    },
+    available_colors: { // Example of a JSON { "Metal Red": "FSD42F", ... }
+        type: DataTypes.JSON,
+        validate: { isJsonObject(value) {
+            if (typeof value !== 'object' || Array.isArray(value) || value === null) {
+                throw new Error('available_colors must be a JSON object');
+            }
+        } }
+    },
+    images: { // Example of a JSON array [ "url1", "url2", ... ]
+        type: DataTypes.JSON,
+        validate: { isJsonArray(value) {
+            if (!Array.isArray(value)) {
+                throw new Error('images must be a JSON array');
+            }
+        } }
     }
 }, {
     sequelize,

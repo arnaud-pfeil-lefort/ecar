@@ -10,7 +10,9 @@ module.exports = {
       created_at: { type: Sequelize.DATE },
       updated_at: { type: Sequelize.DATE },
       stock: { type: Sequelize.BIGINT },
-      price: { type: Sequelize.DECIMAL(10,2) }
+      ht_price: { type: Sequelize.DECIMAL(10,2) },
+      ttc_price: { type: Sequelize.DECIMAL(10,2) },
+      tva: { type: Sequelize.DECIMAL(10,2) }
     });
   },
 

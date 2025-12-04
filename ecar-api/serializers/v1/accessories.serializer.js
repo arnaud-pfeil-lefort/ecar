@@ -3,8 +3,7 @@ export function serializeAccessory(a) {
         id: a.id,
         name: a.name,
         slug: a.slug,
-        description: a.description,
-        image: a.image
+        description: a.description
     };
 }
 

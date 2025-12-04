@@ -2,7 +2,8 @@ export function serializeBrand(brand) {
     return {
         id: brand.id,
         name: brand.name,
-        decription: brand.decription
+        description: brand.description,
+        logo: brand.logo
     };
 }
 

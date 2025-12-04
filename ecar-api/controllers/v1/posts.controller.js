@@ -1,5 +1,5 @@
-import { findAll, findById, create } from '../services/posts.service.js';
-import { serializePostsList, serializePost } from '../serializers/v1/posts.serializer.js';
+import { findAll, findById, create } from '#root/services/posts.service.js';
+import { serializePostsList, serializePost } from '#root/serializers/v1/posts.serializer.js';
 
 export async function getPosts(req, res, next) {
     const items = await findAll();

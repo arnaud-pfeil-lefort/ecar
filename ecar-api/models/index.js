@@ -25,9 +25,9 @@ Article.belongsTo(Car, { foreignKey: 'id', targetKey: 'id' });
 CarModel.hasMany(Car, { foreignKey: 'id_model', sourceKey: 'id' });
 Car.belongsTo(CarModel, { foreignKey: 'id_model', targetKey: 'id' });
 
-// Engine <-> Car: cars.engine references engines.id
-Engine.hasMany(Car, { foreignKey: 'engine', sourceKey: 'id' });
-Car.belongsTo(Engine, { foreignKey: 'engine', targetKey: 'id' });
+// Engine <-> Car: cars.id_engine references engines.id
+Engine.hasMany(Car, { foreignKey: 'id_engine', sourceKey: 'id' });
+Car.belongsTo(Engine, { foreignKey: 'id_engine', targetKey: 'id' });
 
 // Brand <-> CarModel: models.id_brand references brands.id
 Brand.hasMany(CarModel, { foreignKey: 'id_brand', sourceKey: 'id' });

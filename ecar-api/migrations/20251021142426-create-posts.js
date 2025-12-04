@@ -17,7 +17,8 @@ module.exports = {
         references: { model: 'articles', key: 'id' },
         onUpdate: 'CASCADE',
         onDelete: 'CASCADE'
-      }
+      },
+      images : { type: Sequelize.JSON }
     });
   },
 

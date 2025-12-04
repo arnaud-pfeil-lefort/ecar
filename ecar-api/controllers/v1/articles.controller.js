@@ -1,5 +1,5 @@
-import { findAll, findById, create } from '../services/articles.service.js';
-import { serializeArticlesList, serializeArticle } from '../serializers/v1/articles.serializer.js';
+import { findAll, findById, create } from '#root/services/articles.service.js';
+import { serializeArticlesList, serializeArticle } from '#root/serializers/v1/articles.serializer.js';
 
 export async function getArticles(req, res, next) {
     const items = await findAll();
