@@ -7,7 +7,7 @@ Car.init({
     id: {
         type: DataTypes.BIGINT.UNSIGNED,
         primaryKey: true,
-        autoIncrement: true
+        autoIncrement: false
     },
     creation_year: {
         type: DataTypes.DATEONLY,
@@ -27,15 +27,19 @@ Car.init({
     },
     gearbox: {
         type: DataTypes.CHAR,
-        validate: { isIn: { args: [['a','m']], msg: 'gearbox must be one of: a, m' } }
+        validate: { isIn: { args: [['A','M']], msg: 'gearbox must be one of: A, M' } }
     },
     kilometers: {
         type: DataTypes.BIGINT.UNSIGNED,
         validate: { isInt: { msg: "Kilometers must be a number" }, min: { args: [0], msg: "Kilometers must be a positive number" } }
     },
-    Critair: {
+    critair: {
         type: DataTypes.SMALLINT.UNSIGNED,
         validate: { isInt: { msg: 'Critair must be an integer' }, min: { args: [0], msg: 'Critair must be positive' } }
+    },
+    weight: {
+        type: DataTypes.DECIMAL(10,2),
+        validate: { isDecimal: { msg: 'Weight must be a decimal number' }, min: { args: [0], msg: 'Weight must be positive' } }
     },
     state: {
         type: DataTypes.ENUM('new','undamaged','good_condition','normal','minors_reparations','damaged'),

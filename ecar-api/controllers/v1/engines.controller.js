@@ -1,6 +1,6 @@
-import { findAll, findById, create } from '../services/engines.service.js';
-import Engine from '../models/engine.model.js';
-import { serializeCarsList } from '../serializers/v1/cars.serializer.js';
+import { findAll, findById, create } from '#root/services/engines.service.js';
+import Engine from '#root/models/engine.model.js';
+import { serializeCarsList } from '#root/serializers/v1/cars.serializer.js';
 
 export async function getEngines(req, res, next) {
     const items = await findAll();

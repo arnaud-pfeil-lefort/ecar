@@ -1,17 +1,17 @@
 import express from 'express';
 
-import * as usersCtrl from '../../controllers/users.controller.js';
-import * as postsCtrl from '../../controllers/posts.controller.js';
-import * as postImagesCtrl from '../../controllers/post_images.controller.js';
-import * as carsCtrl from '../../controllers/cars.controller.js';
-import * as brandsCtrl from '../../controllers/brands.controller.js';
-import * as modelsCtrl from '../../controllers/models.controller.js';
-import * as accessoriesCtrl from '../../controllers/accessories.controller.js';
-import * as articlesCtrl from '../../controllers/articles.controller.js';
-import * as ordersCtrl from '../../controllers/orders.controller.js';
-import * as orderDetailsCtrl from '../../controllers/order_details.controller.js';
-import * as userFavoritesCtrl from '../../controllers/user_favorites.controller.js';
-import * as enginesCtrl from '../../controllers/engines.controller.js';
+import * as usersCtrl from '../../controllers/v1/users.controller.js';
+import * as postsCtrl from '../../controllers/v1/posts.controller.js';
+import * as postImagesCtrl from '../../controllers/v1/post_images.controller.js';
+import * as carsCtrl from '../../controllers/v1/cars.controller.js';
+import * as brandsCtrl from '../../controllers/v1/brands.controller.js';
+import * as modelsCtrl from '../../controllers/v1/models.controller.js';
+import * as accessoriesCtrl from '../../controllers/v1/accessories.controller.js';
+import * as articlesCtrl from '../../controllers/v1/articles.controller.js';
+import * as ordersCtrl from '../../controllers/v1/orders.controller.js';
+import * as orderDetailsCtrl from '../../controllers/v1/order_details.controller.js';
+import * as userFavoritesCtrl from '../../controllers/v1/user_favorites.controller.js';
+import * as enginesCtrl from '../../controllers/v1/engines.controller.js';
 
 const router = express.Router();
 

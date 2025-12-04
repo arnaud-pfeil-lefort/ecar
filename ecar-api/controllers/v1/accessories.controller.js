@@ -1,5 +1,5 @@
-import { findAll, findById, create } from '../services/accessories.service.js';
-import { serializeAccessoriesList, serializeAccessory } from '../serializers/v1/accessories.serializer.js';
+import { findAll, findById, create } from '#root/services/accessories.service.js';
+import { serializeAccessoriesList, serializeAccessory } from '#root/serializers/v1/accessories.serializer.js';
 
 export async function getAccessories(req, res, next) {
     const items = await findAll();

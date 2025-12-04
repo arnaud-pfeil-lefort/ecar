@@ -13,7 +13,8 @@ module.exports = {
         references: { model: 'brands', key: 'id' },
         onUpdate: 'CASCADE',
         onDelete: 'RESTRICT'
-      }
+      },
+      available_colors: { type: Sequelize.JSON }
     });
   },
 

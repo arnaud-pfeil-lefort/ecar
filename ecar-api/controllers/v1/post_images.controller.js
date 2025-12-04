@@ -1,5 +1,5 @@
-import { findAll, findById, create } from '../services/post_images.service.js';
-import { serializePostImagesList, serializePostImage } from '../serializers/v1/post_images.serializer.js';
+import { findAll, findById, create } from '#root/services/post_images.service.js';
+import { serializePostImagesList, serializePostImage } from '#root/serializers/v1/post_images.serializer.js';
 
 export async function getPostImages(req, res, next) {
     const items = await findAll();

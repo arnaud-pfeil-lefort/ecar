@@ -1,5 +1,5 @@
-import { findAll, findById, create } from '../services/users.service.js';
-import { serializeUser, serializeUsersList } from '../serializers/v1/users.serializer.js';
+import { findAll, findById, create } from '#root/services/users.service.js';
+import { serializeUser, serializeUsersList } from '#root/serializers/v1/users.serializer.js';
 
 export async function getUsers(req, res, next) {
     const users = await findAll();
