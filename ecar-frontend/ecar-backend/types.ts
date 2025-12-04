@@ -1,7 +1,8 @@
 export type Brand = {
     id: number;
     name: string | null;
-    decription: string | null; 
+    description: string | null; 
+    logo: string | null;
 };
 
 export type Engine = {
@@ -17,6 +18,8 @@ export type Model = {
     name: string;
     phase: number;
     id_brand: number;
+    available_colors: Record<string, string> | null;
+    images: string[] | null;
 };
 
 export type Article = {
@@ -25,7 +28,9 @@ export type Article = {
     created_at: string;
     updated_at: string;
     stock: number;
-    price: number | null;
+    ht_price: number | null;
+    ttc_price: number | null;
+    tva: number | null;
 };
 
 export type Car = {
@@ -37,11 +42,12 @@ export type Car = {
     gearbox: string | null;
     kilometers: number | null;
     critair: number | null;
+    weight: number | null;
     state: string | null;
     doors_amount: number | null;
     places_amount: number | null;
     id_model: number | null;
-    engine: number | null;
+    id_engine: number | null;
 };
 
 export type CarsResponse = {

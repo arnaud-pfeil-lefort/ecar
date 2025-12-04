@@ -7,12 +7,15 @@ import bodyParser from 'body-parser';
 import { initDB } from './utils/db.js';
 import { deprecate } from './middlewares/deprecate.js';
 
+import cors from 'cors';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 app.use(bodyParser.urlencoded({ extended: true }));
+
+app.use(cors())
 
 app.use("/v1", deprecate({ sunset: new Date("2023-12-31") }));
 

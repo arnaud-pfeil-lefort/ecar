@@ -1,5 +1,5 @@
 import { useFonts } from '@/hooks/useFonts';
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { StyleSheet, FlatList, View, Dimensions, Text } from 'react-native';
 import CarWireframe from '@/components/CarWireframe';
 import theme from '@/styles/theme';
@@ -7,36 +7,29 @@ import Header from '@/components/Header';
 import { Ionicons } from '@expo/vector-icons';
 
 import { getCars } from '../../ecar-backend/utils.ts';
-import { get } from 'react-native/Libraries/TurboModule/TurboModuleRegistry';
 
 const { height } = Dimensions.get('window');
-
-const TEST_CARS: any[] = [
-    { id: 'welcome', type: 'welcome' }
-];
-
-
-
-
 
 export default function HomeScreen() {
 
     const fontsLoaded = useFonts();
     const flatListRef = useRef<FlatList>(null);
+    const [data, setData] = useState<any[]>([{ id: 'welcome', type: 'welcome' }]);
 
-   
-    (async () => {
-        const cars = await getCars();
-        cars.forEach((car: any, index: number) => {
-            TEST_CARS.push({
+    useEffect(() => {
+        const loadCars = async () => {
+            const cars = await getCars();
+            const mappedCars = cars.map((car: any) => ({
                 id: String(car.id),
                 type: "car",
                 name: car.name,
                 price: car.price,
                 imageUri: "https://placehold.co/1000x1800/png?text=VW+ID.3"
-            });
-        });
-    })();
+            }));
+            setData([{ id: 'welcome', type: 'welcome' }, ...mappedCars]);
+        };
+        loadCars();
+    }, []);
 
 
     
@@ -74,7 +67,7 @@ export default function HomeScreen() {
             <View style={styles.container}>
                 <FlatList
                     ref={flatListRef}
-                    data={TEST_CARS}
+                    data={data}
                     keyExtractor={(item) => item.id}
                     renderItem={renderItem}
                     showsVerticalScrollIndicator={false}

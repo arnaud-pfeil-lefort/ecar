@@ -13,8 +13,6 @@ import * as userFavoritesCtrl from '../../controllers/v1/user_favorites.controll
 import * as enginesCtrl from '../../controllers/v1/engines.controller.js';
 
 const router = express.Router();
-router.use(cors());
-
 
 // Users
 router.get('/users', usersCtrl.getUsers);

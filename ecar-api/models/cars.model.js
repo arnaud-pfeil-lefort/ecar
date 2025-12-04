@@ -8,7 +8,8 @@ Car.init({
     id: {
         type: DataTypes.BIGINT.UNSIGNED,
         primaryKey: true,
-        autoIncrement: false
+        autoIncrement: false,
+        allowNull: false
     },
     creation_year: {
       type: DataTypes.DATE,     // DB = datetime

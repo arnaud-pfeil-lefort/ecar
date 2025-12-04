@@ -11,7 +11,7 @@ export async function getCars() {
         const article = await CallApi("articles", car.id) as { data: Article };
         const modelName = car.id_model ? (await CallApi("models", car.id_model)).data.name: "";
         const brandName = car.id_model ? (await CallApi("brands", (await CallApi("models", car.id_model)).data.id_brand)).data.name: "";
-        const engineInfo = car.engine ? (await CallApi("engines", car.engine)).data : null;
+        const engineInfo = car.id_engine ? (await CallApi("engines", car.id_engine)).data : null;
         const name = brandName + " " + modelName;
 
         enrichedCars.push({
@@ -26,7 +26,7 @@ export async function getCars() {
             brand: brandName,
             power: engineInfo ? engineInfo.power : null,
             energy: engineInfo ? engineInfo.energy : null,
-            price: article.data.price ?? null,
+            price: article.data.ttc_price ?? null,
         });
     }
     console.log(enrichedCars);
