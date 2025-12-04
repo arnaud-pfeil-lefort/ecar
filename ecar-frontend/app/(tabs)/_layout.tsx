@@ -12,7 +12,7 @@ export default function TabsLayout() {
     <View style={styles.container}>
       <Tabs screenOptions={{
           tabBarStyle: { 
-            backgroundColor: theme.colors.secondary_bg,
+            backgroundColor: theme.colors.primary_bg,
             paddingTop: 10,
             paddingLeft: 20,
             paddingRight: 20,

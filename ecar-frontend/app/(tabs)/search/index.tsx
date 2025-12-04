@@ -27,7 +27,7 @@ export default function SearchScreen() {
     }, [query, filterFuel]);
 
     const renderItem = ({ item }: { item: any }) => (
-        <TouchableOpacity onPress={() => router.push({ pathname: '/(tabs)/search/car', params: { id: item.id } })}>
+        <TouchableOpacity onPress={() => router.push({ pathname: '/(tabs)/search/carModel', params: { id: item.id } })}>
             <CarWireframe name={item.name} price={item.price} imageUri={item.imageUri} />
         </TouchableOpacity>
     );
