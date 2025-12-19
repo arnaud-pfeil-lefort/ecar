@@ -1,174 +1,128 @@
-import { useFonts } from '@/hooks/useFonts';
-import React, { useEffect, useRef } from 'react';
-import { StyleSheet, FlatList, View, Dimensions, Text, ScrollView, TouchableOpacity } from 'react-native';
-import CarWireframe from '@/components/CarWireframe';
-import theme from '@/styles/theme';
-import Header from '@/components/Header';
-import { Ionicons } from '@expo/vector-icons';
+import React from 'react';
+import { View, StyleSheet, ScrollView, FlatList } from 'react-native';
 import { useRouter } from 'expo-router';
-import CarHomeCarroussel from '@/components/CarHomeCarroussel';
+import { ScreenContainer } from '@/components/ui/ScreenContainer';
+import { Typography } from '@/components/ui/Typography';
+import { ProductCard } from '@/components/ui/ProductCard';
+import { Button } from '@/components/ui/Button';
+import { theme } from '@/styles/theme';
 
-//import { CallApi } from '../../ecar-backend/call-api.ts';
-
-const { height } = Dimensions.get('window');
-
-const TEST_CARS: Array<any> = [
-    { id: 'welcome', type: 'welcome' },
-    { id: '1', type: 'car', name: 'Peugeot 208', price: '19 990 €', imageUri: 'https://placehold.co/1000x1800/png?text=Peugeot+208' },
-    { id: '2', type: 'car', name: 'Renault Clio', price: '17 500 €', imageUri: 'https://placehold.co/1000x1800/png?text=Renault+Clio' },
-    { id: '3', type: 'car', name: 'Tesla Model 3', price: '42 990 €', imageUri: 'https://placehold.co/1000x1800/png?text=Tesla+Model+3' },
-    { id: '4', type: 'car', name: 'BMW i3', price: '29 000 €', imageUri: 'https://placehold.co/1000x1800/png?text=BMW+i3' },
-    { id: '5', type: 'car', name: 'Volkswagen ID.3', price: '34 200 €', imageUri: 'https://placehold.co/1000x1800/png?text=VW+ID.3' },
+const FEATURED_CARS = [
+    { id: '1', name: 'Peugeot 208', price: '19 990 €', imageUri: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&q=80&w=1000' },
+    { id: '2', name: 'Renault Clio', price: '17 500 €', imageUri: 'https://images.unsplash.com/photo-1621007947382-bb3c3968e3bb?auto=format&fit=crop&q=80&w=1000' },
+    { id: '3', name: 'Tesla Model 3', price: '42 990 €', imageUri: 'https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&q=80&w=1000' },
 ];
 
-const POPULAR_CARS = [
-    { id: '1', name: 'Peugeot 208', price: '19 990 €', imageUri: 'https://placehold.co/1000x1800/png?text=Peugeot+208' },
-    { id: '2', name: 'Renault Clio', price: '17 500 €', imageUri: 'https://placehold.co/1000x1800/png?text=Renault+Clio' },
-    { id: '3', name: 'Tesla Model 3', price: '42 990 €', imageUri: 'https://placehold.co/1000x1800/png?text=Tesla+Model+3' },
+const NEW_ARRIVALS = [
+    { id: '4', name: 'BMW i3', price: '29 000 €', imageUri: 'https://images.unsplash.com/photo-1556189250-72ba954522bb?auto=format&fit=crop&q=80&w=1000' },
+    { id: '5', name: 'Volkswagen ID.3', price: '34 200 €', imageUri: 'https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&q=80&w=1000' },
 ];
 
 export default function HomeScreen() {
-    const fontsLoaded = useFonts();
     const router = useRouter();
-    const flatListRef = useRef<FlatList>(null);
 
-    // Create infinite carousel data by repeating the array
-    const infiniteCarousselData = [...POPULAR_CARS, ...POPULAR_CARS, ...POPULAR_CARS];
-    const initialScrollIndex = POPULAR_CARS.length + 1; // Start at item 2 (index 1 + offset)
-
-    useEffect(() => {
-        // Scroll to initial position after layout
-        setTimeout(() => {
-            flatListRef.current?.scrollToIndex({ index: initialScrollIndex, animated: false });
-        }, 100);
-    }, []);
-
-    if (!fontsLoaded) return null;
-
-    const renderCarouselItem = ({ item }: { item: any }) => (
-        <TouchableOpacity onPress={() => router.push({ pathname: '/(tabs)/search/carModel', params: { id: item.id } })}>
-            <CarHomeCarroussel name={item.name} price={item.price} imageUri={item.imageUri} />
-        </TouchableOpacity>
-    );
+    const handlePress = (id: string) => {
+        router.push({ pathname: '/(tabs)/search/carModel', params: { id } });
+    };
 
     return (
-        <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
-            {/* Welcome Header */}
-            <View style={styles.welcomeHeader}>
-                
-            </View>
+        <ScreenContainer>
+            <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
+                <View style={styles.header}>
+                    <Typography variant="h1">Discover</Typography>
+                    <Typography variant="body" color={theme.colors.secondary_text}>
+                        Find your perfect drive today
+                    </Typography>
+                </View>
 
-            {/* Popular Cars Carousel */}
-            <View style={styles.carouselSection}>
-                <FlatList
-                    ref={flatListRef}
-                    data={infiniteCarousselData}
-                    keyExtractor={(item, index) => `${item.id}-${index}`}
-                    renderItem={renderCarouselItem}
-                    horizontal
-                    showsHorizontalScrollIndicator={false}
-                    contentContainerStyle={styles.carouselContent}
-                    ItemSeparatorComponent={() => <View style={{ width: 12 }} />}
-                    scrollEnabled={true}
-                    pagingEnabled={false}
-                    //snapToInterval={300}
-                    decelerationRate="normal"
-                    onMomentumScrollEnd={(event) => {
-                        const contentOffsetX = event.nativeEvent.contentOffset.x;
-                        const itemWidth = 300 + 12; // card width + separator
-                        const currentIndex = Math.round(contentOffsetX / itemWidth);
-                        
-                        // Loop back to start if at end
-                        if (currentIndex >= infiniteCarousselData.length - POPULAR_CARS.length) {
-                            flatListRef.current?.scrollToIndex({ index: POPULAR_CARS.length, animated: false });
-                        }
-                    }}
-                />
-            </View>
-        </ScrollView>
+                <View style={styles.section}>
+                    <View style={styles.sectionHeader}>
+                        <Typography variant="h2">Featured</Typography>
+                        <Button 
+                            title="See All" 
+                            variant="outline" 
+                            style={styles.seeAllButton}
+                            onPress={() => router.push('/(tabs)/search')}
+                        />
+                    </View>
+                    <FlatList
+                        data={FEATURED_CARS}
+                        horizontal
+                        showsHorizontalScrollIndicator={false}
+                        keyExtractor={item => item.id}
+                        renderItem={({ item }) => (
+                            <View style={styles.featuredCardWrapper}>
+                                <ProductCard
+                                    id={item.id}
+                                    name={item.name}
+                                    price={item.price}
+                                    image={item.imageUri}
+                                    onPress={handlePress}
+                                    width={280}
+                                />
+                            </View>
+                        )}
+                        contentContainerStyle={styles.carouselContent}
+                    />
+                </View>
+
+                <View style={styles.section}>
+                    <Typography variant="h2" style={styles.sectionTitle}>New Arrivals</Typography>
+                    <View style={styles.grid}>
+                        {NEW_ARRIVALS.map(item => (
+                            <View key={item.id} style={styles.gridItem}>
+                                <ProductCard
+                                    id={item.id}
+                                    name={item.name}
+                                    price={item.price}
+                                    image={item.imageUri}
+                                    onPress={handlePress}
+                                />
+                            </View>
+                        ))}
+                    </View>
+                </View>
+            </ScrollView>
+        </ScreenContainer>
     );
 }
 
 const styles = StyleSheet.create({
-    container: { flex: 1, height: '100%' },
-    
-    // Welcome Header Section
-    welcomeHeader: {
-        paddingHorizontal: 20,
-        paddingVertical: 30,
-        alignItems: 'flex-start',
-        height: 550
+    scrollContent: {
+        paddingBottom: theme.spacing.xl,
     },
-    welcomeMessage: {
-        fontSize: 28,
-        color: theme.colors.primary_text,
-        fontFamily: theme.fonts.karantina_regular,
-        opacity: 0.9,
-        marginTop: 16,
+    header: {
+        marginBottom: theme.spacing.xl,
+        marginTop: theme.spacing.md,
     },
-    welcomeSubtitle: {
-        fontSize: 14,
-        color: theme.colors.primary_text,
-        fontFamily: theme.fonts.montserrat_thin,
-        opacity: 0.6,
-        marginTop: 8,
+    section: {
+        marginBottom: theme.spacing.xl,
     },
-
-    // Carousel Section
-    carouselSection: {
-        paddingHorizontal: 20,
-        paddingVertical: 20,
-    },
-    sectionTitle: {
-        fontSize: 20,
-        color: theme.colors.primary_text,
-        fontFamily: theme.fonts.karantina_regular,
-        opacity: 0.8,
-        marginBottom: 16,
-    },
-    carouselContent: {
-        paddingHorizontal: 0,
-        paddingBottom: 20,
-    },
-
-    // Old styles (kept for reference if needed)
-    welcome: {
-        width: '100%',
-        alignItems: 'center',
-        justifyContent: 'center',
-        backgroundColor: theme.colors.primary_bg,
-    },
-    welcomeInner: {
-        flex: 1,
-        width: '100%',
+    sectionHeader: {
+        flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
-        paddingVertical: 40,
+        marginBottom: theme.spacing.md,
     },
-    welcomeTitleContainer: {
-        flex: 1,
-        justifyContent: 'center',
-        alignItems: 'center',
+    sectionTitle: {
+        marginBottom: theme.spacing.md,
     },
-    welcomeTitle: {
-        color: theme.colors.primary_text,
-        fontFamily: theme.fonts.montserrat_bold,
-        fontSize: 22,
+    seeAllButton: {
+        height: 32,
+        paddingHorizontal: theme.spacing.md,
     },
-    arrowContainer: {
-        height: 200,
-        justifyContent: 'center',
-        alignItems: 'center',
-        width: '100%',
+    carouselContent: {
+        paddingRight: theme.spacing.lg,
     },
-    arrowButton: {
-        width: 44,
-        height: 44,
-        borderRadius: 22,
-        borderWidth: 2,
-        borderColor: '#fff',
-        justifyContent: 'center',
-        alignItems: 'center',
-        backgroundColor: 'rgba(255,255,255,0.04)'
+    featuredCardWrapper: {
+        marginRight: theme.spacing.md,
+    },
+    grid: {
+        flexDirection: 'row',
+        flexWrap: 'wrap',
+        gap: theme.spacing.md,
+    },
+    gridItem: {
+        width: '47%', // Approximate for 2 columns with gap
     },
 });

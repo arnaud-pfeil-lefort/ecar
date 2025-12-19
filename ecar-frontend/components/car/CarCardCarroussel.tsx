@@ -12,7 +12,7 @@ export default function CarCardCarroussel({ imageUri, name, price }: CarCardCarr
   return (
     <View style={styles.wrapper}>
       <Image
-        source={require('@/assets/images/porsche.png')}
+        source={imageUri ? { uri: imageUri } : require('@/assets/images/porsche.png')}
         resizeMode="contain"
         style={styles.image}
       />

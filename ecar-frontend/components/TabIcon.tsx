@@ -7,7 +7,7 @@ import { useIsFocused } from "@react-navigation/native";
 import theme from "@/styles/theme";
 
 
-const TAB_WIDTH = Dimensions.get("window").width / 5 - 8;
+const TAB_WIDTH = Dimensions.get("window").width / 6 - 8;
 
 export default function TabIcon({name, size = 24, focused, gradientColors = [theme.colors.primary_red, theme.colors.third_red], tabIndex, activeTabIndex}: {name: keyof typeof Ionicons.glyphMap, size?: number, focused: boolean, gradientColors?: readonly [ColorValue, ColorValue, ...ColorValue[]], tabIndex: number, activeTabIndex: number;}) {// Animated values for Y translation and scaling
   

@@ -1,16 +1,21 @@
 import React, { useMemo, useState } from 'react';
-import { View, TextInput, StyleSheet, FlatList, TouchableOpacity, Text } from 'react-native';
-import CarWireframe from '@/components/CarWireframe';
+import { View, StyleSheet, FlatList, ScrollView, TouchableOpacity } from 'react-native';
 import { useRouter } from 'expo-router';
+import { ScreenContainer } from '@/components/ui/ScreenContainer';
+import { Typography } from '@/components/ui/Typography';
+import { Input } from '@/components/ui/Input';
+import { ProductCard } from '@/components/ui/ProductCard';
 import { theme } from '@/styles/theme';
 
 const ALL_CARS = [
-    { id: '1', name: 'Peugeot 208', price: '19 990 €', imageUri: 'https://placehold.co/1000x800/png?text=Peugeot+208', fuel: 'Essence', km: '45 000' },
-    { id: '2', name: 'Renault Clio', price: '17 500 €', imageUri: 'https://placehold.co/1000x800/png?text=Renault+Clio', fuel: 'Diesel', km: '60 000' },
-    { id: '3', name: 'Tesla Model 3', price: '42 990 €', imageUri: 'https://placehold.co/1000x800/png?text=Tesla+Model+3', fuel: 'Electric', km: '15 000' },
-    { id: '4', name: 'BMW i3', price: '29 000 €', imageUri: 'https://placehold.co/1000x800/png?text=BMW+i3', fuel: 'Electric', km: '30 000' },
-    { id: '5', name: 'Volkswagen ID.3', price: '34 200 €', imageUri: 'https://placehold.co/1000x800/png?text=VW+ID.3', fuel: 'Electric', km: '20 000' },
+    { id: '1', name: 'Peugeot 208', price: '19 990 €', imageUri: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&q=80&w=1000', fuel: 'Essence', km: '45 000' },
+    { id: '2', name: 'Renault Clio', price: '17 500 €', imageUri: 'https://images.unsplash.com/photo-1621007947382-bb3c3968e3bb?auto=format&fit=crop&q=80&w=1000', fuel: 'Diesel', km: '60 000' },
+    { id: '3', name: 'Tesla Model 3', price: '42 990 €', imageUri: 'https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&q=80&w=1000', fuel: 'Electric', km: '15 000' },
+    { id: '4', name: 'BMW i3', price: '29 000 €', imageUri: 'https://images.unsplash.com/photo-1556189250-72ba954522bb?auto=format&fit=crop&q=80&w=1000', fuel: 'Electric', km: '30 000' },
+    { id: '5', name: 'Volkswagen ID.3', price: '34 200 €', imageUri: 'https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&q=80&w=1000', fuel: 'Electric', km: '20 000' },
 ];
+
+const FILTERS = ['All', 'Electric', 'Essence', 'Diesel'];
 
 export default function SearchScreen() {
     const router = useRouter();
@@ -19,64 +24,105 @@ export default function SearchScreen() {
 
     const filtered = useMemo(() => {
         return ALL_CARS.filter(c => {
-            if (filterFuel && c.fuel !== filterFuel) return false;
+            if (filterFuel && filterFuel !== 'All' && c.fuel !== filterFuel) return false;
             if (!query) return true;
             const q = query.toLowerCase();
             return c.name.toLowerCase().includes(q) || c.price.toLowerCase().includes(q);
         });
     }, [query, filterFuel]);
 
-    const renderItem = ({ item }: { item: any }) => (
-        <TouchableOpacity onPress={() => router.push({ pathname: '/(tabs)/search/carModel', params: { id: item.id } })}>
-            <CarWireframe name={item.name} price={item.price} imageUri={item.imageUri} />
-        </TouchableOpacity>
-    );
+    const handlePress = (id: string) => {
+        router.push({ pathname: '/(tabs)/search/carModel', params: { id } });
+    };
 
     return (
-        <View style={styles.container}>
-            <View style={styles.searchRow}>
-                <TextInput
+        <ScreenContainer>
+            <View style={styles.header}>
+                <Typography variant="h1">Search</Typography>
+                <Input
+                    placeholder="Search for a car, brand..."
                     value={query}
                     onChangeText={setQuery}
-                    placeholder="Rechercher une voiture, marque..."
-                    placeholderTextColor={theme.colors.primary_text}
                     style={styles.searchInput}
                 />
             </View>
 
-            <View style={styles.filtersRow}>
-                {['All', 'Electric', 'Essence', 'Diesel'].map(f => (
-                    <TouchableOpacity key={f} style={[styles.filterButton, filterFuel === (f === 'All' ? null : f) && styles.filterActive]} onPress={() => setFilterFuel(f === 'All' ? null : f)}>
-                        <Text style={[styles.filterText, filterFuel === (f === 'All' ? null : f) && styles.filterTextActive]}>{f}</Text>
-                    </TouchableOpacity>
-                ))}
+            <View style={styles.filtersContainer}>
+                <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filtersContent}>
+                    {FILTERS.map(f => {
+                        const isActive = filterFuel === f || (f === 'All' && filterFuel === null);
+                        return (
+                            <TouchableOpacity 
+                                key={f} 
+                                style={[styles.filterButton, isActive && styles.filterActive]} 
+                                onPress={() => setFilterFuel(f === 'All' ? null : f)}
+                            >
+                                <Typography 
+                                    variant="label" 
+                                    color={isActive ? '#FFFFFF' : theme.colors.primary_text}
+                                    style={styles.filterText}
+                                >
+                                    {f}
+                                </Typography>
+                            </TouchableOpacity>
+                        );
+                    })}
+                </ScrollView>
             </View>
 
             <FlatList
                 data={filtered}
                 keyExtractor={i => i.id}
-                renderItem={renderItem}
-                contentContainerStyle={{ paddingBottom: 120 }}
+                renderItem={({ item }) => (
+                    <ProductCard
+                        id={item.id}
+                        name={item.name}
+                        price={item.price}
+                        image={item.imageUri}
+                        onPress={handlePress}
+                    />
+                )}
+                contentContainerStyle={styles.listContent}
+                showsVerticalScrollIndicator={false}
+                numColumns={2}
+                columnWrapperStyle={styles.columnWrapper}
             />
-        </View>
+        </ScreenContainer>
     );
 }
 
 const styles = StyleSheet.create({
-    container: { flex: 1, backgroundColor: theme.colors.primary_bg },
-    searchRow: { padding: 16 },
-        searchInput: {
-        height: 48,
-        borderRadius: 12,
-        paddingHorizontal: 16,
-        marginTop: 60,
-        backgroundColor: theme.colors.secondary_bg,
-        color: theme.colors.secondary_text,
-        fontFamily: theme.fonts.montserrat_bold,
+    header: {
+        marginBottom: theme.spacing.md,
     },
-    filtersRow: { flexDirection: 'row', paddingHorizontal: 16, paddingVertical: 8 },
-    filterButton: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 999, marginRight: 8, backgroundColor: 'transparent', borderWidth: 1, borderColor: 'rgba(255,255,255,0.06)' },
-    filterActive: { backgroundColor: 'rgba(255,255,255,0.06)' },
-        filterText: { color: theme.colors.primary_text, fontFamily: theme.fonts.montserrat_bold },
-    filterTextActive: { fontWeight: '700' },
+    searchInput: {
+        marginBottom: 0,
+    },
+    filtersContainer: {
+        marginBottom: theme.spacing.lg,
+    },
+    filtersContent: {
+        gap: theme.spacing.sm,
+    },
+    filterButton: {
+        paddingHorizontal: theme.spacing.md,
+        paddingVertical: theme.spacing.xs,
+        borderRadius: 20,
+        borderWidth: 1,
+        borderColor: theme.colors.primary_grey,
+        backgroundColor: 'transparent',
+    },
+    filterActive: {
+        backgroundColor: theme.colors.primary_red,
+        borderColor: theme.colors.primary_red,
+    },
+    filterText: {
+        marginBottom: 0,
+    },
+    listContent: {
+        paddingBottom: theme.spacing.xl,
+    },
+    columnWrapper: {
+        gap: theme.spacing.md,
+    },
 });

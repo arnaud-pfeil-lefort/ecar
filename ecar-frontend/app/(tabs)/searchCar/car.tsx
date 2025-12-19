@@ -21,37 +21,6 @@ export default function CarScreen() {
     const id = String(params.id || '1');
     const car = ALL_CARS.find(c => c.id === id) || ALL_CARS[0];
 
-    // return (
-    //     <View style={styles.container}>
-    //         <ScrollView contentContainerStyle={{ paddingBottom: 60 }}>
-    //             <Image source={{ uri: car.imageUri }} style={styles.image} resizeMode="cover" />
-
-    //             <View style={styles.content}>
-    //                 <View style={styles.headerRow}>
-    //                     <View>
-    //                         <Text style={styles.name}>{car.name}</Text>
-    //                         <Text style={styles.price}>{car.price}</Text>
-    //                     </View>
-    //                     <TouchableOpacity onPress={() => router.back()} style={styles.closeButton}>
-    //                         <Text style={styles.closeText}>Back</Text>
-    //                     </TouchableOpacity>
-    //                 </View>
-
-    //                 <View style={styles.infoRow}>
-    //                     <Text style={styles.infoLabel}>Year</Text>
-    //                     <Text style={styles.infoValue}>{car.year}</Text>
-    //                     <Text style={styles.infoLabel}>KM</Text>
-    //                     <Text style={styles.infoValue}>{car.km}</Text>
-    //                     <Text style={styles.infoLabel}>Fuel</Text>
-    //                     <Text style={styles.infoValue}>{car.fuel}</Text>
-    //                 </View>
-
-    //                 <Text style={styles.description}>{car.description}</Text>
-    //             </View>
-    //         </ScrollView>
-    //     </View>
-    // );
-
     const couleurs = ['#E6E6E6', '#E63946', '#023BED', '#00ffa2ff'];
 
     // Animation: image starts centered and slides to its final container
