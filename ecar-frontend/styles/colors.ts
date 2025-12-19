@@ -9,6 +9,7 @@ export const colors = {
 	primary_red: '#E63946',
 	secondary_red: '#FF6F61',
 	third_red: '#fb8b81ff',
+	primary_grey: '#c6c6c62e'
 } as const;
 
 export type ColorKey = keyof typeof colors;

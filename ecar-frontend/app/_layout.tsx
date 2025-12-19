@@ -1,5 +1,21 @@
-import { Slot } from "expo-router";
+import { Slot, SplashScreen } from "expo-router";
+import { useFonts } from "@/hooks/useFonts";
+import { useEffect } from "react";
+
+SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
+  const loaded = useFonts();
+
+  useEffect(() => {
+    if (loaded) {
+      SplashScreen.hideAsync();
+    }
+  }, [loaded]);
+
+  if (!loaded) {
+    return null;
+  }
+
   return <Slot />;
 }
