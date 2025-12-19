@@ -1,8 +1,10 @@
 import { performance } from "node:perf_hooks";
-import { CallApi } from "./call-api.ts";
-import type { Car, Article, Model, Engine, Brand, CarsResponse } from "./types.ts";
-import { constants as c } from "./constant.ts";
 import { getCars } from "./utils.ts";
+
+/**
+ * Mesure le temps d'exécution d'une fonction asynchrone.
+ * Utilisé ici pour mesurer la complexité des différentes versions de la fonction getCars.
+ */
 
 
 async function measure(label: string, fn: () => Promise<unknown>) {

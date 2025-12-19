@@ -1,3 +1,5 @@
+/* Toutes les tables de la base de données utilisées dans l'application frontend */
+
 export type Brand = {
     id: number;
     name: string | null;
@@ -14,6 +16,7 @@ export type Engine = {
 };
 
 export type Model = {
+    data: any;
     id: number;
     name: string;
     phase: number;
@@ -50,10 +53,3 @@ export type Car = {
     id_engine: number | null;
 };
 
-export type CarsResponse = {
-    data: Car[];
-};
-
-export type ArticlesResponse = {
-    data: Article[];
-};
