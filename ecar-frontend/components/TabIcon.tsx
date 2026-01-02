@@ -9,7 +9,7 @@ import theme from "@/styles/theme";
 
 const TAB_WIDTH = Dimensions.get("window").width / 6 - 8;
 
-export default function TabIcon({name, size = 24, focused, gradientColors = [theme.colors.primary_red, theme.colors.third_red], tabIndex, activeTabIndex}: {name: keyof typeof Ionicons.glyphMap, size?: number, focused: boolean, gradientColors?: readonly [ColorValue, ColorValue, ...ColorValue[]], tabIndex: number, activeTabIndex: number;}) {// Animated values for Y translation and scaling
+export default function TabIcon({name, size = 24, focused, gradientColors = [theme.colors.primary_text, theme.colors.primary_text], tabIndex, activeTabIndex}: {name: keyof typeof Ionicons.glyphMap, size?: number, focused: boolean, gradientColors?: readonly [ColorValue, ColorValue, ...ColorValue[]], tabIndex: number, activeTabIndex: number;}) {// Animated values for Y translation and scaling
   
   const translateY = useRef(new Animated.Value(0)).current;
   const scale = useRef(new Animated.Value(1)).current;
@@ -62,8 +62,8 @@ export default function TabIcon({name, size = 24, focused, gradientColors = [the
             bottom: -7,
             left: -5,
             width: 35,
-            height: 4,
-            borderRadius: 1.5,
+            height: 2,
+            borderRadius: 2,
             transform: [{ translateX: lineTranslateX }],
           }}
         >

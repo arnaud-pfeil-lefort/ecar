@@ -32,9 +32,9 @@ export const Typography: React.FC<TypographyProps> = ({
 
 const styles = StyleSheet.create({
   h1: {
-    fontFamily: theme.fonts.mignone,
+    fontFamily: theme.fonts.montserrat_bold,
     fontSize: 32,
-    marginBottom: theme.spacing.sm,
+    marginBottom: theme.spacing.xs,
   },
   h2: {
     fontFamily: theme.fonts.montserrat_bold,

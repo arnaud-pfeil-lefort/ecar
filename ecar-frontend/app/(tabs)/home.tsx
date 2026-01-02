@@ -16,6 +16,7 @@ const FEATURED_CARS = [
 const NEW_ARRIVALS = [
     { id: '4', name: 'BMW i3', price: '29 000 €', imageUri: 'https://images.unsplash.com/photo-1556189250-72ba954522bb?auto=format&fit=crop&q=80&w=1000' },
     { id: '5', name: 'Volkswagen ID.3', price: '34 200 €', imageUri: 'https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&q=80&w=1000' },
+    { id: '6', name: 'Porsche 911', price: '120 000 €', imageUri: 'https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&q=80&w=1000' },
 ];
 
 export default function HomeScreen() {
@@ -30,12 +31,16 @@ export default function HomeScreen() {
             <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
                 <View style={styles.header}>
                     <Typography variant="h1">Discover</Typography>
-                    <Typography variant="body" color={theme.colors.secondary_text}>
+                    {/* <Typography variant="body" color={theme.colors.secondary_text}>
                         Find your perfect drive today
-                    </Typography>
+                    </Typography> */}
                 </View>
 
                 <View style={styles.section}>
+                    
+                </View>
+
+                {/* <View style={styles.section}>
                     <View style={styles.sectionHeader}>
                         <Typography variant="h2">Featured</Typography>
                         <Button 
@@ -81,7 +86,7 @@ export default function HomeScreen() {
                             </View>
                         ))}
                     </View>
-                </View>
+                </View> */}
             </ScrollView>
         </ScreenContainer>
     );
