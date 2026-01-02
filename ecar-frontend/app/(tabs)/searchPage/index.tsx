@@ -44,9 +44,9 @@ export default function SearchScreen() {
 
     const handlePress = (id: string, type: 'models' | 'annonces' = 'models') => {
         if (type === 'models') {
-            router.push({ pathname: '/(tabs)/search/carModel', params: { id } });
+            router.push({ pathname: '/(tabs)/searchPage/carModel', params: { id } });
         } else {
-            router.push({ pathname: '/(tabs)/search/car', params: { id } });
+            router.push({ pathname: '/(tabs)/searchPage/car', params: { id } });
         }
     };
 
