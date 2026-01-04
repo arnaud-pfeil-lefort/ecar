@@ -6,8 +6,8 @@ module.exports = {
   async up (queryInterface, Sequelize) {
     await queryInterface.createTable('posts', {
       id: { type: Sequelize.BIGINT.UNSIGNED, autoIncrement: true, primaryKey: true },
-      title: { type: Sequelize.STRING(55) },
-      description: { type: Sequelize.STRING(55) },
+      title: { type: Sequelize.STRING(255) },
+      description: { type: Sequelize.TEXT },
       created_at: { type: Sequelize.DATE },
       updated_at: { type: Sequelize.DATE },
       is_feature: { type: Sequelize.BOOLEAN },

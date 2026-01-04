@@ -2,6 +2,7 @@
   "name": "first_api",
   "version": "1.0.0",
   "main": "server.js",
+  "type": "module",
   "imports": {
     "#root/*": "./*"
   },

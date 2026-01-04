@@ -1,7 +1,6 @@
 // Import models and register associations
 import Engine from './engine.model.js';
 import User from './users.model.js';
-import PostImage from './post_images.model.js';
 import Car from './cars.model.js';
 import Brand from './brands.model.js';
 import CarModel from './models.model.js';
@@ -13,10 +12,6 @@ import OrderDetail from './order_details.model.js';
 import UserFavorite from './user_favorites.model.js';
 
 // Associations based on provided ALTER TABLE statements and reasonable relations
-// A Post has many PostImages
-Post.hasMany(PostImage, { foreignKey: 'id_post', sourceKey: 'id' });
-PostImage.belongsTo(Post, { foreignKey: 'id_post', targetKey: 'id' });
-
 // Article -> Car (article.id references cars.id)
 Car.hasOne(Article, { foreignKey: 'id', sourceKey: 'id' });
 Article.belongsTo(Car, { foreignKey: 'id', targetKey: 'id' });
@@ -64,7 +59,6 @@ UserFavorite.belongsTo(Article, { foreignKey: 'id_article', targetKey: 'id' });
 export {
   Engine,
   User,
-  PostImage,
   Car,
   Brand,
   CarModel,

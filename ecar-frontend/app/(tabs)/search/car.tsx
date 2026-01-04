@@ -4,22 +4,21 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { theme } from '@/styles/theme';
 import CarCardCarroussel from '@/components/car/CarCardCarroussel';
 import { LinearGradient } from 'expo-linear-gradient';
+import { getPost, getPosts } from '@/ecar-backend/services';
 
 const { width, height } = Dimensions.get('window');
-
-const ALL_CARS: Array<any> = [
-    { id: '1', name: 'Porsche 911', price: '19 990 €', imageUri: 'https://placehold.co/1200x800/png?text=Peugeot+208', fuel: 'Essence', km: '45 000', year: '2019', description: 'Compacte fiable, faible consommation.' },
-    { id: '2', name: 'Renault Clio', price: '17 500 €', imageUri: 'https://placehold.co/1200x800/png?text=Renault+Clio', fuel: 'Diesel', km: '60 000', year: '2018', description: 'Conduite confortable, bon état.' },
-    { id: '3', name: 'Tesla Model 3', price: '42 990 €', imageUri: 'https://placehold.co/1200x800/png?text=Tesla+Model+3', fuel: 'Electric', km: '15 000', year: '2021', description: 'Autonomie élevée, intérieur moderne.' },
-    { id: '4', name: 'BMW i3', price: '29 000 €', imageUri: 'https://placehold.co/1200x800/png?text=BMW+i3', fuel: 'Electric', km: '30 000', year: '2020', description: 'Design original, maniable.' },
-    { id: '5', name: 'Volkswagen ID.3', price: '34 200 €', imageUri: 'https://placehold.co/1200x800/png?text=VW+ID.3', fuel: 'Electric', km: '20 000', year: '2022', description: 'Très bon rapport qualité/prix.' },
-];
 
 export default function CarScreen() {
     const params = useLocalSearchParams();
     const router = useRouter();
     const id = String(params.id || '1');
-    const car = ALL_CARS.find(c => c.id === id) || ALL_CARS[0];
+    const [car, setCar] = useState<any>(null);
+    const [allCars, setAllCars] = useState<any[]>([]);
+
+    useEffect(() => {
+        getPost(id).then(setCar);
+        getPosts().then(setAllCars);
+    }, [id]);
 
     const couleurs = ['#E6E6E6', '#E63946', '#023BED', '#00ffa2ff'];
 
@@ -61,20 +60,45 @@ export default function CarScreen() {
     const [filterFuel, setFilterFuel] = useState<string | null>(null);
 
     const filtered = useMemo(() => {
-            return ALL_CARS.filter(c => {
-                if (filterFuel && c.fuel !== filterFuel) return false;
-                if (!query) return true;
-                const q = query.toLowerCase();
-                return c.name.toLowerCase().includes(q) || c.price.toLowerCase().includes(q);
-            });
-        }, [query, filterFuel]);
+        return allCars.filter(c => {
+            const carName = c.name || '';
+            const carEnergy = c.fuel || '';
+            if (filterFuel && carEnergy !== filterFuel) return false;
+            if (!query) return true;
+            const q = query.toLowerCase();
+            return carName.toLowerCase().includes(q) || c.title.toLowerCase().includes(q);
+        });
+    }, [query, filterFuel, allCars]);
 
-    const renderItem = ({ item }: { item: any }) => (
+    const renderItem = ({ item }: { item: any }) => {
+        return (
             <TouchableOpacity onPress={() => router.push({ pathname: '/(tabs)/search/car', params: { id: item.id } })}>
                 <CarCardCarroussel name={item.name} price={item.price} imageUri={item.imageUri} />
             </TouchableOpacity>
         );
+    };
 
+
+    if (!car) {
+        return (
+            <View style={{ flex: 1, backgroundColor: theme.colors.primary_bg, justifyContent: 'center', alignItems: 'center' }}>
+                <Text style={{ color: theme.colors.primary_text, fontSize: 18 }}>Chargement...</Text>
+            </View>
+        );
+    }
+
+    const carBrand = car.brand || 'N/A';
+    const carModel = car.model || 'N/A';
+    const carYear = car.year ? car.year.split('-')[0] : 'N/A';
+    const carKm = car.km || 'N/A';
+    const carEnergy = car.energy || 'N/A';
+    const carGearbox = car.gearbox || 'N/A';
+    const carDoors = car.doors || 'N/A';
+    const carSeats = car.seats || 'N/A';
+    const carColor = car.color || 'N/A';
+    const carPrice = car.price || 'N/A';
+    const carImage = car.imageUri || 'https://placehold.co/400x300/png?text=No+Image';
+    const carFullName = car.name || 'Véhicule';
 
     return (
         <ScrollView style={{ flex: 1, backgroundColor: theme.colors.primary_bg }} contentContainerStyle={{ alignItems: 'center', paddingBottom: 60 }}>
@@ -98,7 +122,8 @@ export default function CarScreen() {
 
             {/* Animated content (fades in) - title, color chips, separator and bento grid */}
             <Animated.View style={{ width: '100%', opacity: contentOpacity }} pointerEvents={overlayVisible ? 'none' : 'auto'}>
-                <Text style={ styles.title }>{car.name}</Text>
+                <Text style={ styles.title }>{carFullName}</Text>
+                <Text style={{ fontSize: 24, color: theme.colors.primary_text, fontFamily: theme.fonts.montserrat_bold, opacity: 0.9, marginTop: 8 }}>{carPrice}</Text>
 
                 <View style={styles.sep} />
 
@@ -109,47 +134,47 @@ export default function CarScreen() {
                     <View style={styles.infoWrapper}>
                         <View style={styles.infoRow}>
                             <Text style={styles.tileLabel}>Marque</Text>
-                            <Text style={styles.tileValue}>Porsche</Text>
+                            <Text style={styles.tileValue}>{carBrand}</Text>
                         </View>
                         <View style={styles.sepInfo} />
                         <View style={styles.infoRow}>
                             <Text style={styles.tileLabel}>Modèle</Text>
-                            <Text style={styles.tileValue}>911</Text>
+                            <Text style={styles.tileValue}>{carModel}</Text>
                         </View>
                         <View style={styles.sepInfo} />
                         <View style={styles.infoRow}>
                             <Text style={styles.tileLabel}>Année</Text>
-                            <Text style={styles.tileValue}>{car.year}</Text>
+                            <Text style={styles.tileValue}>{carYear}</Text>
                         </View>
                         <View style={styles.sepInfo} />
                         <View style={styles.infoRow}>
                             <Text style={styles.tileLabel}>Kilométrage</Text>
-                            <Text style={styles.tileValue}>{car.km} km</Text>
+                            <Text style={styles.tileValue}>{carKm} km</Text>
                         </View>
                         <View style={styles.sepInfo} />
                         <View style={styles.infoRow}>
                             <Text style={styles.tileLabel}>Energie</Text>
-                            <Text style={styles.tileValue}>{car.fuel}</Text>
+                            <Text style={styles.tileValue}>{carEnergy}</Text>
                         </View>
                         <View style={styles.sepInfo} />
                         <View style={styles.infoRow}>
                             <Text style={styles.tileLabel}>Boite de vitesse</Text>
-                            <Text style={styles.tileValue}>Automatique</Text>
+                            <Text style={styles.tileValue}>{carGearbox}</Text>
                         </View>
                         <View style={styles.sepInfo} />
                         <View style={styles.infoRow}>
                             <Text style={styles.tileLabel}>Nombre de portes</Text>
-                            <Text style={styles.tileValue}>2</Text>
+                            <Text style={styles.tileValue}>{carDoors}</Text>
                         </View>
                         <View style={styles.sepInfo} />
                         <View style={styles.infoRow}>
                             <Text style={styles.tileLabel}>Nombre de places</Text>
-                            <Text style={styles.tileValue}>2</Text>
+                            <Text style={styles.tileValue}>{carSeats}</Text>
                         </View>
                         <View style={styles.sepInfo} />
                         <View style={styles.infoRow}>
                             <Text style={styles.tileLabel}>Couleur</Text>
-                            <Text style={styles.tileValue}>Blanche</Text>
+                            <Text style={styles.tileValue}>{carColor}</Text>
                         </View>
                     </View>
                 </View>
@@ -159,7 +184,7 @@ export default function CarScreen() {
                 <View style={styles.descWrapper}>
                     <Text style={{ fontSize: 20, color: theme.colors.primary_text, fontFamily: theme.fonts.montserrat_regular, marginBottom: 8, opacity: 0.8 }}>Description</Text>
                     <Text style={{ fontSize: 12, color: theme.colors.primary_text, fontFamily: theme.fonts.montserrat_thin, lineHeight: 18, opacity: 0.8 }}>
-                        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Temporibus consequuntur corrupti quae laborum voluptatem quaerat. Assumenda obcaecati laudantium neque doloribus eius sunt, sed sapiente ipsa laborum nobis distinctio ducimus officia!
+                        {car.description || car.title || 'Aucune description disponible.'}
                     </Text>
                 </View>
 

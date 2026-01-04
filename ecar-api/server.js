@@ -1,3 +1,4 @@
+import './models/index.js';
 import express from 'express';
 import v2_routes from './routes/v2/ressources.js';
 import v1_routes from './routes/v1/ressources.js';
