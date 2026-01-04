@@ -1,16 +1,21 @@
 import { constants as c } from "./constant.ts";
 
-async function CallApi(content: string) {
-    try {
-        const res = await fetch(`${c.URL}/${c.VERSION}/${content}`);
-        const data = await res.json();
-        console.log('API Response:', data);
+/**
+ * L'appel API utilise le même format dans toute l'application.
+ * On centralise donc la logique d'appel dans cette fonction réutilisable. 
+ */
 
-        const first = Object.values(data)[0];
-        return first;
+
+async function CallApi(content: string, id?: number | string) {
+    try {
+        const endpoint = id !== undefined ? `${content}/${id}` : content;
+        const res = await fetch(`${c.URL}/${c.VERSION}/${endpoint}`);
+        const data = await res.json();
+        return data;
+
     } catch (error) {
-        console.error('Error calling API:', error);
-        return null; 
+        console.error("Error calling API:", error);
+        return null;
     }
 }
 

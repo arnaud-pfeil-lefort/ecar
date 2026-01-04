@@ -7,7 +7,8 @@ module.exports = {
     await queryInterface.createTable('brands', {
       id: { type: Sequelize.BIGINT.UNSIGNED, autoIncrement: true, primaryKey: true },
       name: { type: Sequelize.STRING(30) },
-      decription: { type: Sequelize.STRING(200) } // (sic)
+      description: { type: Sequelize.STRING(200) }, // (sic)
+      logo: { type: Sequelize.STRING(255) } // URL vers le logo
     });
   },
 

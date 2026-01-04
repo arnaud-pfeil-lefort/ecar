@@ -17,14 +17,6 @@ Post.init({
         type: DataTypes.STRING(255),
         validate: { len: { args: [0, 255], msg: 'description must be at most 255 characters' } }
     },
-    created_at: {
-        type: DataTypes.DATE,
-        validate: { isDate: { msg: 'created_at must be a valid date' } }
-    },
-    updated_at: {
-        type: DataTypes.DATE,
-        validate: { isDate: { msg: 'updated_at must be a valid date' } }
-    },
     is_feature: {
         type: DataTypes.BOOLEAN
     },
@@ -34,11 +26,20 @@ Post.init({
     id_article: {
         type: DataTypes.BIGINT.UNSIGNED,
         validate: { isInt: { msg: 'id_article must be an integer' }, min: { args: [1], msg: 'id_article must be positive' } }
+    },
+    images: {
+        type: DataTypes.JSON,
+        validate: { isJsonArray(value) {
+            if (!Array.isArray(value)) {
+                throw new Error('images must be a JSON array');
+            }
+        } }
     }
 }, {
     sequelize,
     tableName: "posts",
     modelName: "Post",
-    timestamps: false
+    timestamps: true,
+    underscored: true
 });
 export default Post;

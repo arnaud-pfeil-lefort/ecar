@@ -1,65 +1,56 @@
-import React from 'react';
-import { View, StyleSheet, ScrollView, FlatList } from 'react-native';
-import { useRouter } from 'expo-router';
-import { ScreenContainer } from '@/components/ui/ScreenContainer';
-import { Typography } from '@/components/ui/Typography';
-import { ProductCard } from '@/components/ui/ProductCard';
-import { Button } from '@/components/ui/Button';
-import { theme } from '@/styles/theme';
+import { useFonts } from '@/hooks/useFonts';
+import React, { useEffect, useRef, useState } from 'react';
+import { StyleSheet, FlatList, View, Dimensions, Text } from 'react-native';
+import CarWireframe from '@/components/CarWireframe';
+import theme from '@/styles/theme';
+import Header from '@/components/Header';
+import { Ionicons } from '@expo/vector-icons';
 
-const FEATURED_CARS = [
-    { id: '1', name: 'Peugeot 208', price: '19 990 €', imageUri: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&q=80&w=1000' },
-    { id: '2', name: 'Renault Clio', price: '17 500 €', imageUri: 'https://images.unsplash.com/photo-1621007947382-bb3c3968e3bb?auto=format&fit=crop&q=80&w=1000' },
-    { id: '3', name: 'Tesla Model 3', price: '42 990 €', imageUri: 'https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&q=80&w=1000' },
-];
+import { getCars } from '../../ecar-backend/utils.ts';
 
-const NEW_ARRIVALS = [
-    { id: '4', name: 'BMW i3', price: '29 000 €', imageUri: 'https://images.unsplash.com/photo-1556189250-72ba954522bb?auto=format&fit=crop&q=80&w=1000' },
-    { id: '5', name: 'Volkswagen ID.3', price: '34 200 €', imageUri: 'https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&q=80&w=1000' },
-];
+const { height } = Dimensions.get('window');
 
 export default function HomeScreen() {
-    const router = useRouter();
 
-    const handlePress = (id: string) => {
-        router.push({ pathname: '/(tabs)/search/carModel', params: { id } });
-    };
+    const fontsLoaded = useFonts();
+    const flatListRef = useRef<FlatList>(null);
+    const [data, setData] = useState<any[]>([{ id: 'welcome', type: 'welcome' }]);
 
-    return (
-        <ScreenContainer>
-            <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
-                <View style={styles.header}>
-                    <Typography variant="h1">Discover</Typography>
-                    <Typography variant="body" color={theme.colors.secondary_text}>
-                        Find your perfect drive today
-                    </Typography>
-                </View>
+    useEffect(() => {
+        const loadCars = async () => {
+            const cars = await getCars();
+            const mappedCars = cars.map((car: any) => ({
+                id: String(car.id),
+                type: "car",
+                name: car.name,
+                price: car.price,
+                imageUri: "https://placehold.co/1000x1800/png?text=VW+ID.3"
+            }));
+            setData([{ id: 'welcome', type: 'welcome' }, ...mappedCars]);
+        };
+        loadCars();
+    }, []);
 
-                <View style={styles.section}>
-                    <View style={styles.sectionHeader}>
-                        <Typography variant="h2">Featured</Typography>
-                        <Button 
-                            title="See All" 
-                            variant="outline" 
-                            style={styles.seeAllButton}
-                            onPress={() => router.push('/(tabs)/search')}
-                        />
-                    </View>
-                    <FlatList
-                        data={FEATURED_CARS}
-                        horizontal
-                        showsHorizontalScrollIndicator={false}
-                        keyExtractor={item => item.id}
-                        renderItem={({ item }) => (
-                            <View style={styles.featuredCardWrapper}>
-                                <ProductCard
-                                    id={item.id}
-                                    name={item.name}
-                                    price={item.price}
-                                    image={item.imageUri}
-                                    onPress={handlePress}
-                                    width={280}
-                                />
+
+    
+
+    if (!fontsLoaded) return null;
+
+        const scrollToFirstCar = () => {
+            // index 1 is the first car because index 0 is welcome
+            flatListRef.current?.scrollToIndex({ index: 1, animated: true });
+        };
+
+        
+
+        const renderItem = ({ item }: { item: any; index: number }) => {
+            if (item.type === 'welcome') {
+                return (
+                    <View style={[styles.welcome, { height }]}>
+                        <Header headerText='E-cars'/>
+                        <View style={styles.welcomeInner}>
+                            <View style={styles.welcomeTitleContainer}>
+                                <Text style={styles.welcomeTitle} children="Welcome to E-cars :>" />
                             </View>
                         )}
                         contentContainerStyle={styles.carouselContent}
@@ -81,10 +72,29 @@ export default function HomeScreen() {
                             </View>
                         ))}
                     </View>
-                </View>
-            </ScrollView>
-        </ScreenContainer>
-    );
+                );
+            }
+
+            return <CarWireframe name={item.name} price={String(item.price)} imageUri={'https://placehold.co/1000x1800/png?text=VW+ID.3'} />;
+        };
+
+        return (
+            <View style={styles.container}>
+                <FlatList
+                    ref={flatListRef}
+                    data={data}
+                    keyExtractor={(item) => item.id}
+                    renderItem={renderItem}
+                    showsVerticalScrollIndicator={false}
+                    pagingEnabled={true}
+                    decelerationRate="fast"
+                    snapToInterval={height}
+                    snapToAlignment="start"
+                    getItemLayout={(_, index) => ({ length: height, offset: height * index, index })}
+                    removeClippedSubviews={true}
+                />
+            </View>
+        );
 }
 
 const styles = StyleSheet.create({

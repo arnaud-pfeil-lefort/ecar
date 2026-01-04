@@ -1,5 +1,5 @@
-import { findAll, findById, create } from '../services/user_favorites.service.js';
-import { serializeUserFavoritesList, serializeUserFavorite } from '../serializers/v1/user_favorites.serializer.js';
+import { findAll, findById, create } from '#root/services/user_favorites.service.js';
+import { serializeUserFavoritesList, serializeUserFavorite } from '#root/serializers/v2/user_favorites.serializer.js';
 
 export async function getUserFavorites(req, res, next) {
     const items = await findAll();

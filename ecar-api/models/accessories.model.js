@@ -19,10 +19,6 @@ Accessory.init({
     description: {
         type: DataTypes.STRING(255),
         validate: { len: { args: [0,255], msg: 'description must be at most 255 characters' } }
-    },
-    image: {
-        type: DataTypes.JSON,
-        validate: { isArray(value) { if (value != null && !Array.isArray(value)) throw new Error('image must be a JSON array'); } }
     }
 }, {
     sequelize,

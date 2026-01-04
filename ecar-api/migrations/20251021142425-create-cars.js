@@ -21,6 +21,7 @@ module.exports = {
       kilometers: { type: Sequelize.BIGINT },
       critair: { type: Sequelize.SMALLINT },  // normalisé en minuscule
       state: { type: Sequelize.ENUM('new','undamaged','good_condition','normal','minors_reparations','damaged') },
+      weight: { type: Sequelize.DECIMAL(10,2) }, // en Kg
       doors_amount: { type: Sequelize.SMALLINT },
       places_amount: { type: Sequelize.SMALLINT },
       id_model: {
@@ -29,7 +30,7 @@ module.exports = {
         onUpdate: 'CASCADE',
         onDelete: 'RESTRICT'
       },
-      engine: {
+      id_engine: {
         type: Sequelize.BIGINT.UNSIGNED,
         references: { model: 'engines', key: 'id' },
         onUpdate: 'CASCADE',

@@ -8,11 +8,12 @@ export function serializeCar(car) {
         gearbox: car.gearbox,
         kilometers: car.kilometers,
         critair: car.critair,
+        weight: car.weight,
         state: car.state,
         doors_amount: car.doors_amount,
         places_amount: car.places_amount,
         id_model: car.id_model,
-        engine: car.engine
+        id_engine: car.id_engine
     };
 }
 
