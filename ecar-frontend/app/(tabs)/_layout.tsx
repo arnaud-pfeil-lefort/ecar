@@ -1,13 +1,22 @@
-import { Tabs, usePathname } from "expo-router";
+import { Tabs, usePathname, useRouter } from "expo-router";
 import TabIcon from "@/components/TabIcon";
 import React, { useState, useEffect } from "react";
 import { LinearGradient } from "expo-linear-gradient";
 import { View, StyleSheet } from 'react-native';
 import theme from "@/styles/theme";
+import { useAuth } from "@/contexts/AuthContext";
 
 export default function TabsLayout() {
   const [activeTabIndex, setActiveTabIndex] = useState(0);
   const pathname = usePathname();
+  const router = useRouter();
+  const { user, isLoading } = useAuth();
+
+  useEffect(() => {
+    if (!isLoading && !user) {
+      router.replace('/(auth)/login');
+    }
+  }, [user, isLoading]);
 
   useEffect(() => {
     if (pathname.includes("/home")) setActiveTabIndex(0);

@@ -1,26 +1,42 @@
 import React, { useState } from 'react';
-import { View, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
+import { View, StyleSheet, TouchableOpacity, ScrollView, Alert } from 'react-native';
 import { useRouter } from 'expo-router';
 import { ScreenContainer } from '../../components/ui/ScreenContainer';
 import { Typography } from '../../components/ui/Typography';
 import { Input } from '../../components/ui/Input';
 import { Button } from '../../components/ui/Button';
 import { theme } from '../../styles/theme';
+import { register as apiRegister } from '@/ecar-backend/services';
+import { useAuth } from '@/contexts/AuthContext';
 
 export default function RegisterScreen() {
   const router = useRouter();
+  const { login } = useAuth();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const handleRegister = () => {
+  const handleRegister = async () => {
+    if (!name || !email || !password) {
+      Alert.alert('Error', 'Please fill in all fields');
+      return;
+    }
+    
     setLoading(true);
-    // Simulate API call
-    setTimeout(() => {
+    try {
+      const user = await apiRegister(name, email, password);
+      if (user) {
+        await login(user);
+        router.replace('/(tabs)/home');
+      } else {
+        Alert.alert('Error', 'Registration failed');
+      }
+    } catch (error: any) {
+      Alert.alert('Error', error?.message || 'Registration failed. Please try again.');
+    } finally {
       setLoading(false);
-      router.replace('/(tabs)');
-    }, 1500);
+    }
   };
 
   return (

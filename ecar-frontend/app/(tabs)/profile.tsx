@@ -5,12 +5,20 @@ import { ScreenContainer } from '../../components/ui/ScreenContainer';
 import { Typography } from '../../components/ui/Typography';
 import { Button } from '../../components/ui/Button';
 import { theme } from '../../styles/theme';
+import { useAuth } from '@/contexts/AuthContext';
 
 export default function ProfileScreen() {
   const router = useRouter();
+  const { user, logout } = useAuth();
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    await logout();
     router.replace('/(auth)/login');
+  };
+
+  const getInitials = () => {
+    if (!user?.username) return 'U';
+    return user.username.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
   };
 
   return (
@@ -23,13 +31,16 @@ export default function ProfileScreen() {
         <View style={styles.profileCard}>
           <View style={styles.avatarContainer}>
             <View style={styles.avatarPlaceholder}>
-              <Typography variant="h1" color={theme.colors.primary_red}>JD</Typography>
+              <Typography variant="h1" color={theme.colors.primary_red}>{getInitials()}</Typography>
             </View>
           </View>
           
           <View style={styles.userInfo}>
-            <Typography variant="h2" center>John Doe</Typography>
-            <Typography variant="body" center color={theme.colors.secondary_text}>john.doe@example.com</Typography>
+            <Typography variant="h2" center>{user?.username || 'Guest'}</Typography>
+            <Typography variant="body" center color={theme.colors.secondary_text}>{user?.email || ''}</Typography>
+            {user?.address && (
+              <Typography variant="caption" center color={theme.colors.secondary_text}>{user.address}</Typography>
+            )}
           </View>
         </View>
 

@@ -14,6 +14,10 @@ import * as enginesCtrl from '../../controllers/v2/engines.controller.js';
 
 const router = express.Router();
 
+// Auth
+router.post('/auth/login', usersCtrl.login);
+router.post('/auth/register', usersCtrl.register);
+
 // Users
 router.get('/users', usersCtrl.getUsers);
 router.get('/users/:id', usersCtrl.getUser);
@@ -61,6 +65,7 @@ router.post('/order_details', orderDetailsCtrl.createOrderDetail);
 
 // User favorites (composite)
 router.get('/user_favorites', userFavoritesCtrl.getUserFavorites);
+router.get('/user_favorites/user/:id_user', userFavoritesCtrl.getUserFavoritesByUser);
 router.get('/user_favorites/:id_user/:id_article', userFavoritesCtrl.getUserFavorite);
 router.post('/user_favorites', userFavoritesCtrl.createUserFavorite);
 

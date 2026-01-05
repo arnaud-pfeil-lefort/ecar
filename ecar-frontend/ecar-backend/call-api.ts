@@ -6,10 +6,10 @@ import { constants as c } from "./constant.ts";
  */
 
 
-async function CallApi(content: string, id?: number | string) {
+async function CallApi(content: string, id?: number | string, options?: RequestInit) {
     try {
         const endpoint = id !== undefined ? `${content}/${id}` : content;
-        const res = await fetch(`${c.URL}/${c.VERSION}/${endpoint}`);
+        const res = await fetch(`${c.URL}/${c.VERSION}/${endpoint}`, options);
         const data = await res.json();
         return data;
 

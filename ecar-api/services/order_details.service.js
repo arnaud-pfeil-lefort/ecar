@@ -5,7 +5,6 @@ export async function findAll() {
 }
 
 export async function findById(idArticle_idOrder) {
-    // composite PK — expect object { id_article, id_order }
     const { id_article, id_order } = idArticle_idOrder;
     return OrderDetail.findOne({ where: { id_article, id_order } });
 }

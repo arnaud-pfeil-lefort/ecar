@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, StyleSheet, FlatList } from 'react-native';
 import { useRouter } from 'expo-router';
 import { ScreenContainer } from '../../components/ui/ScreenContainer';
@@ -6,25 +6,39 @@ import { Typography } from '../../components/ui/Typography';
 import { CarCard } from '../../components/ui/CarCard';
 import { EmptyState } from '../../components/ui/EmptyState';
 import { theme } from '../../styles/theme';
-
-// Mock data
-const MOCK_FAVORITES = [
-  { id: '1', name: 'Tesla Model S Plaid', price: 129990, image: 'https://images.unsplash.com/photo-1617788138017-80ad40651399?q=80&w=1000&auto=format&fit=crop' },
-  { id: '2', name: 'Porsche Taycan Turbo S', price: 185000, image: 'https://images.unsplash.com/photo-1503376763036-066120622c74?q=80&w=1000&auto=format&fit=crop' },
-  { id: '3', name: 'Audi e-tron GT', price: 104900, image: 'https://images.unsplash.com/photo-1614200187524-dc4b892acf16?q=80&w=1000&auto=format&fit=crop' },
-];
+import { getUserFavorites } from '@/ecar-backend/services';
+import { useAuth } from '@/contexts/AuthContext';
 
 export default function FavoritesScreen() {
   const router = useRouter();
-  const [favorites, setFavorites] = useState(MOCK_FAVORITES);
+  const { user } = useAuth();
+  const [favorites, setFavorites] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (user) {
+      loadFavorites();
+    }
+  }, [user]);
+
+  const loadFavorites = async () => {
+    try {
+      const data = await getUserFavorites(user?.id);
+      setFavorites(data);
+    } catch (error) {
+      console.error('Error loading favorites:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const handleRemove = (id: string) => {
-    setFavorites(prev => prev.filter(item => item.id !== id));
+    // TODO: Implémenter la suppression via l'API
+    setFavorites(prev => prev.filter(item => item.post?.id !== id));
   };
 
   const handlePress = (id: string) => {
-    // Navigate to details
-    console.log('Navigate to car', id);
+    router.push({ pathname: '/(tabs)/search/car', params: { id } });
   };
 
   return (
@@ -38,17 +52,17 @@ export default function FavoritesScreen() {
 
       <FlatList
         data={favorites}
-        keyExtractor={item => item.id}
-        renderItem={({ item }) => (
+        keyExtractor={item => `${item.id_user}-${item.id_article}`}
+        renderItem={({ item }) => item.post ? (
           <CarCard
-            id={item.id}
-            name={item.name}
-            price={item.price}
-            image={item.image}
+            id={item.post.id.toString()}
+            name={item.post.name}
+            price={item.post.price}
+            image={item.post.imageUri}
             onRemove={handleRemove}
             onPress={handlePress}
           />
-        )}
+        ) : null}
         contentContainerStyle={favorites.length === 0 ? styles.emptyList : styles.list}
         showsVerticalScrollIndicator={false}
         ListEmptyComponent={

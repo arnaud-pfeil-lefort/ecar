@@ -2,6 +2,7 @@ import { Slot, SplashScreen } from "expo-router";
 import { useFonts } from "@/hooks/useFonts";
 import { useEffect } from "react";
 import React from "react";
+import { AuthProvider } from "@/contexts/AuthContext";
 
 SplashScreen.preventAutoHideAsync();
 
@@ -18,5 +19,9 @@ export default function RootLayout() {
     return null;
   }
 
-  return <Slot />;
+  return (
+    <AuthProvider>
+      <Slot />
+    </AuthProvider>
+  );
 }

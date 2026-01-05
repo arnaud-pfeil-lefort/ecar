@@ -1,24 +1,32 @@
 import React, { useMemo, useState, useEffect } from 'react';
-import { View, StyleSheet, FlatList, ScrollView, TouchableOpacity, Image } from 'react-native';
+import { View, StyleSheet, FlatList, ScrollView, TouchableOpacity, Image, Alert } from 'react-native';
 import { useRouter } from 'expo-router';
 import { ScreenContainer } from '@/components/ui/ScreenContainer';
 import { Typography } from '@/components/ui/Typography';
 import { Input } from '@/components/ui/Input';
 import { ProductCard } from '@/components/ui/ProductCard';
 import { theme } from '@/styles/theme';
-import { getPosts, getBrands } from '@/ecar-backend/services';
+import { getPosts, getBrands, createUserFavorite, getUserFavorites } from '@/ecar-backend/services';
+import { useAuth } from '@/contexts/AuthContext';
 
 export default function SearchScreen() {
     const router = useRouter();
+    const { user } = useAuth();
     const [query, setQuery] = useState('');
     const [filterBrand, setFilterBrand] = useState<string | null>(null);
     const [allCars, setAllCars] = useState<any[]>([]);
     const [brands, setBrands] = useState<any[]>([]);
+    const [favorites, setFavorites] = useState<number[]>([]);
 
     useEffect(() => {
         getPosts().then(setAllCars);
         getBrands().then(setBrands);
-    }, []);
+        if (user) {
+            getUserFavorites(user.id).then(favs => {
+                setFavorites(favs.map((f: any) => f.id_article));
+            });
+        }
+    }, [user]);
 
     const filtered = useMemo(() => {
         return allCars.filter(c => {
@@ -31,6 +39,35 @@ export default function SearchScreen() {
 
     const handlePress = (id: string) => {
         router.push({ pathname: '/(tabs)/search/car', params: { id } });
+    };
+
+    const handleFavoritePress = async (postId: string) => {
+        if (!user) {
+            Alert.alert('Erreur', 'Vous devez être connecté pour ajouter aux favoris');
+            return;
+        }
+
+        const post = allCars.find(c => c.id.toString() === postId);
+        if (!post || !post.id_article) {
+            Alert.alert('Erreur', 'Article introuvable');
+            return;
+        }
+
+        const articleId = post.id_article;
+        const isFavorite = favorites.includes(articleId);
+
+        if (isFavorite) {
+            // TODO: Implémenter la suppression
+            Alert.alert('Info', 'La suppression des favoris sera bientôt disponible');
+        } else {
+            try {
+                await createUserFavorite(user.id, articleId);
+                setFavorites([...favorites, articleId]);
+                Alert.alert('Succès', 'Ajouté aux favoris');
+            } catch (error) {
+                Alert.alert('Erreur', 'Impossible d\'ajouter aux favoris');
+            }
+        }
     };
 
     return (
@@ -92,11 +129,13 @@ export default function SearchScreen() {
                 keyExtractor={(item: any) => item.id.toString()}
                 renderItem={({ item }) => (
                     <ProductCard
-                        id={item.id}
+                        id={item.id.toString()}
                         name={item.name}
                         price={item.price}
                         image={item.imageUri}
                         onPress={handlePress}
+                        onFavoritePress={handleFavoritePress}
+                        isFavorite={favorites.includes(item.id_article)}
                     />
                 )}
                 contentContainerStyle={styles.listContent}
