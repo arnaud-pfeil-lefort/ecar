@@ -7,6 +7,7 @@ export default function AuthLayout() {
       <Stack.Screen name="index" options={{ headerShown: false }} />
       <Stack.Screen name="car" options={{ headerShown: false }} />
       <Stack.Screen name="accessory" options={{ headerShown: false }} />
+      <Stack.Screen name="model" options={{ headerShown: false }} />
     </Stack>
   );
 }

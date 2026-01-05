@@ -69,7 +69,7 @@ export default function CarScreen() {
         }, [query, filterFuel, allCars]);
 
     const renderItem = ({ item }: { item: any }) => (
-            <TouchableOpacity onPress={() => router.push({ pathname: '/(tabs)/models/model', params: { id: item.id } })}>
+            <TouchableOpacity onPress={() => router.push({ pathname: '/(tabs)/search/model', params: { id: item.id } })}>
                 <CarCardCarroussel name={item.name} price={item.price} imageUri={item.imageUri} />
             </TouchableOpacity>
         );
