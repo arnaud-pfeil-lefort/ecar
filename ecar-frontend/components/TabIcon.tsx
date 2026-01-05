@@ -60,7 +60,7 @@ export default function TabIcon({name, size = 24, focused, gradientColors = [the
           style={{
             position: "absolute",
             bottom: -7,
-            left: -5,
+            left: -120,
             width: 35,
             height: 2,
             borderRadius: 2,

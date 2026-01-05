@@ -29,22 +29,26 @@ export default function TabsLayout() {
           tabPress: (e) => {
             const routeName = e.target?.split("-")[0]; 
             switch (routeName) {
-              case "home": setActiveTabIndex(0); break;
+              case "profile": setActiveTabIndex(0); break;
               case "searchPage": setActiveTabIndex(1); break;
-              case "favorites": setActiveTabIndex(2); break;
-              case "cart": setActiveTabIndex(3); break;
-              case "profile": setActiveTabIndex(4); break;
+              case "home": setActiveTabIndex(2); break;
+              case "favorites": setActiveTabIndex(3); break;
+              case "cart": setActiveTabIndex(4); break;
+              
             }
           },
         }}
       >
-        <Tabs.Screen name="home" options={{tabBarIcon: ({ focused, size }) => <TabIcon name={focused ? "home" : "home-outline"} size={size} focused={focused} tabIndex={0} activeTabIndex={activeTabIndex} />,}} />
+        
         {/* <Tabs.Screen name="search" options={{tabBarIcon: ({ focused, size }) => <TabIcon name={focused ? "search" : "search-outline"} size={size} focused={focused} tabIndex={1} activeTabIndex={activeTabIndex} />,}} />
         <Tabs.Screen name="searchCar" options={{tabBarIcon: ({ focused, size }) => <TabIcon name={focused ? "search" : "search-outline"} size={size} focused={focused} tabIndex={2} activeTabIndex={activeTabIndex} />,}} /> */}
-        <Tabs.Screen name="searchPage" options={{tabBarIcon: ({ focused, size }) => <TabIcon name={focused ? "search" : "search-outline"} size={size} focused={focused} tabIndex={1} activeTabIndex={activeTabIndex} />,}} />
-        <Tabs.Screen name="favorites" options={{tabBarIcon: ({ focused, size }) => <TabIcon name={focused ? "star" : "star-outline"} size={size} focused={focused} tabIndex={2} activeTabIndex={activeTabIndex} />,}} />
-        <Tabs.Screen name="cart" options={{tabBarIcon: ({ focused, size }) => <TabIcon name={focused ? "cart" : "cart-outline"} size={size} focused={focused} tabIndex={3} activeTabIndex={activeTabIndex} />,}} />
         <Tabs.Screen name="profile" options={{tabBarIcon: ({ focused, size }) => <TabIcon name={focused ? "person" : "person-outline"} size={size} focused={focused} tabIndex={4} activeTabIndex={activeTabIndex} />,}} />
+        <Tabs.Screen name="searchPage" options={{tabBarIcon: ({ focused, size }) => <TabIcon name={focused ? "search" : "search-outline"} size={size} focused={focused} tabIndex={1} activeTabIndex={activeTabIndex} />,}} />
+        <Tabs.Screen name="home" options={{tabBarIcon: ({ focused, size }) => <TabIcon name={focused ? "home" : "home-outline"} size={size} focused={focused} tabIndex={0} activeTabIndex={activeTabIndex} />,}} />
+        <Tabs.Screen name="favorites" options={{tabBarIcon: ({ focused, size }) => <TabIcon name={focused ? "heart" : "heart-outline"} size={size} focused={focused} tabIndex={2} activeTabIndex={activeTabIndex} />,}} />
+        
+        <Tabs.Screen name="cart" options={{tabBarIcon: ({ focused, size }) => <TabIcon name={focused ? "cart" : "cart-outline"} size={size} focused={focused} tabIndex={3} activeTabIndex={activeTabIndex} />,}} />
+        
       </Tabs>
 
       

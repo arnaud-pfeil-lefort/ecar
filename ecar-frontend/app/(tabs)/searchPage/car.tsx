@@ -51,7 +51,8 @@ export default function CarScreen() {
     const imageContainerHeight = containerLayout ? containerLayout.height : Math.round(height * 0.25);
     const overlayImageHeight = imageContainerHeight * 0.65;
     const startOffset = 0; // start at center (no offset)
-    const endOffset = (imageContainerTop + (imageContainerHeight - overlayImageHeight) / 2) - screenCenterY + 30;
+    //const endOffset = (imageContainerTop + (imageContainerHeight - overlayImageHeight) / 2) - screenCenterY + 30;
+    const endOffset = (imageContainerTop + (imageContainerHeight - overlayImageHeight) / 2) - screenCenterY;
 
     const translateY = anim.interpolate({ inputRange: [0, 1], outputRange: [startOffset, endOffset] });
     const scale = anim.interpolate({ inputRange: [0, 1], outputRange: [0.8, 0.9] });
