@@ -35,6 +35,13 @@ export const createUserFavorite = async (id_user: number, id_article: number) =>
     return response?.data || null;
 };
 
+export const deleteUserFavorite = async (id_user: number, id_article: number) => {
+    const response = await CallApi(`user_favorites/${id_user}/${id_article}`, undefined, {
+        method: "DELETE"
+    });
+    return response?.data || null;
+};
+
 export const login = async (email: string, password: string) => {
     const response = await CallApi("auth/login", undefined, {
         method: "POST",

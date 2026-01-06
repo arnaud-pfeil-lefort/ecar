@@ -5,6 +5,7 @@ import { theme } from '@/styles/theme';
 import CarCardCarroussel from '@/components/car/CarCardCarroussel';
 import { LinearGradient } from 'expo-linear-gradient';
 import { getPost, getPosts } from '@/ecar-backend/services';
+import { Ionicons } from '@expo/vector-icons';
 
 const { width, height } = Dimensions.get('window');
 
@@ -69,7 +70,7 @@ export default function CarScreen() {
         }, [query, filterFuel, allCars]);
 
     const renderItem = ({ item }: { item: any }) => (
-            <TouchableOpacity onPress={() => router.push({ pathname: '/(tabs)/search/model', params: { id: item.id } })}>
+            <TouchableOpacity onPress={() => router.push({ pathname: '/(tabs)/search/car', params: { id: item.id } })}>
                 <CarCardCarroussel name={item.name} price={item.price} imageUri={item.imageUri} />
             </TouchableOpacity>
         );
@@ -78,7 +79,11 @@ export default function CarScreen() {
 
 
     return (
-        <ScrollView style={{ flex: 1, backgroundColor: theme.colors.primary_bg }} contentContainerStyle={{ alignItems: 'center', paddingBottom: 60 }}>
+        <View style={{ flex: 1 }}>
+            <TouchableOpacity onPress={() => router.back()} style={{ position: 'absolute', top: 50, left: 20, zIndex: 100 }}>
+                <Ionicons name="arrow-back" size={24} color={theme.colors.primary_text} />
+            </TouchableOpacity>
+            <ScrollView style={{ flex: 1, backgroundColor: theme.colors.primary_bg }} contentContainerStyle={{ alignItems: 'center', paddingBottom: 60 }}>
 
             <View style={styles.onePage}>
             {/* Overlay animated image (starts centered, slides to image container) */}
@@ -181,7 +186,7 @@ export default function CarScreen() {
         </View>
 
         </ScrollView>
-
+        </View>
         
     );
 }

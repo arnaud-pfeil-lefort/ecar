@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { View, StyleSheet, FlatList } from 'react-native';
 import { useRouter } from 'expo-router';
 import { ScreenContainer } from '../../components/ui/ScreenContainer';
@@ -6,35 +6,16 @@ import { Typography } from '../../components/ui/Typography';
 import { CarCard } from '../../components/ui/CarCard';
 import { EmptyState } from '../../components/ui/EmptyState';
 import { theme } from '../../styles/theme';
-import { getUserFavorites } from '@/ecar-backend/services';
 import { useAuth } from '@/contexts/AuthContext';
+import { useFavorites } from '@/contexts/FavoritesContext';
 
 export default function FavoritesScreen() {
   const router = useRouter();
   const { user } = useAuth();
-  const [favorites, setFavorites] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
+  const { favoriteItems, removeFavorite, isLoading } = useFavorites();
 
-  useEffect(() => {
-    if (user) {
-      loadFavorites();
-    }
-  }, [user]);
-
-  const loadFavorites = async () => {
-    try {
-      const data = await getUserFavorites(user?.id);
-      setFavorites(data);
-    } catch (error) {
-      console.error('Error loading favorites:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleRemove = (id: string) => {
-    // TODO: Implémenter la suppression via l'API
-    setFavorites(prev => prev.filter(item => item.post?.id !== id));
+  const handleRemove = (articleId: number) => {
+    removeFavorite(articleId);
   };
 
   const handlePress = (id: string) => {
@@ -46,12 +27,12 @@ export default function FavoritesScreen() {
       <View style={styles.header}>
         <Typography variant="h1">Favorites</Typography>
         <Typography variant="body" color={theme.colors.secondary_text}>
-          {favorites.length} {favorites.length === 1 ? 'car' : 'cars'} saved
+          {favoriteItems.length} {favoriteItems.length === 1 ? 'car' : 'cars'} saved
         </Typography>
       </View>
 
       <FlatList
-        data={favorites}
+        data={favoriteItems}
         keyExtractor={item => `${item.id_user}-${item.id_article}`}
         renderItem={({ item }) => item.post ? (
           <CarCard
@@ -59,11 +40,11 @@ export default function FavoritesScreen() {
             name={item.post.name}
             price={item.post.price}
             image={item.post.imageUri}
-            onRemove={handleRemove}
+            onRemove={() => handleRemove(item.id_article)}
             onPress={handlePress}
           />
         ) : null}
-        contentContainerStyle={favorites.length === 0 ? styles.emptyList : styles.list}
+        contentContainerStyle={favoriteItems.length === 0 ? styles.emptyList : styles.list}
         showsVerticalScrollIndicator={false}
         ListEmptyComponent={
           <EmptyState
@@ -76,6 +57,7 @@ export default function FavoritesScreen() {
     </ScreenContainer>
   );
 }
+
 
 const styles = StyleSheet.create({
   header: {

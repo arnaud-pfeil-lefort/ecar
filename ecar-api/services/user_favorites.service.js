@@ -57,3 +57,9 @@ export async function findByUserId(userId) {
 export async function create(data) {
     return UserFavorite.create(data);
 }
+
+export async function remove(idUser_idArticle) {
+    const { id_user, id_article } = idUser_idArticle;
+    return UserFavorite.destroy({ where: { id_user, id_article } });
+}
+

@@ -3,6 +3,7 @@ import { useFonts } from "@/hooks/useFonts";
 import { useEffect } from "react";
 import React from "react";
 import { AuthProvider } from "@/contexts/AuthContext";
+import { FavoritesProvider } from "@/contexts/FavoritesContext";
 
 SplashScreen.preventAutoHideAsync();
 
@@ -21,7 +22,10 @@ export default function RootLayout() {
 
   return (
     <AuthProvider>
-      <Slot />
+      <FavoritesProvider>
+        <Slot />
+      </FavoritesProvider>
     </AuthProvider>
   );
 }
+

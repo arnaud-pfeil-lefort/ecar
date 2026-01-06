@@ -6,32 +6,29 @@ import { Typography } from '@/components/ui/Typography';
 import { Input } from '@/components/ui/Input';
 import { ProductCard } from '@/components/ui/ProductCard';
 import { theme } from '@/styles/theme';
-import { getPosts, getBrands, createUserFavorite, getUserFavorites } from '@/ecar-backend/services';
+import { getPosts, getBrands } from '@/ecar-backend/services';
 import { useAuth } from '@/contexts/AuthContext';
+import { useFavorites } from '@/contexts/FavoritesContext';
 
 type TabType = 'posts' | 'models';
 
 export default function SearchScreen() {
     const router = useRouter();
     const { user } = useAuth();
+    const { favorites, addFavorite, removeFavorite, isFavorite: checkIsFavorite } = useFavorites();
     const [activeTab, setActiveTab] = useState<TabType>('posts');
     const [query, setQuery] = useState('');
     const [filterBrand, setFilterBrand] = useState<string | null>(null);
     const [allCars, setAllCars] = useState<any[]>([]);
     const [brands, setBrands] = useState<any[]>([]);
-    const [favorites, setFavorites] = useState<number[]>([]);
 
     useEffect(() => {
         getPosts().then(setAllCars);
         getBrands().then(setBrands);
-        if (user) {
-            getUserFavorites(user.id).then(favs => {
-                setFavorites(favs.map((f: any) => f.id_article));
-            });
-        }
-    }, [user]);
+    }, []);
 
     const filteredPosts = useMemo(() => {
+
         return allCars.filter(c => {
             if (filterBrand && c.brand !== filterBrand) return false;
             if (!query) return true;
@@ -82,23 +79,16 @@ export default function SearchScreen() {
         }
 
         const articleId = post.id_article;
-        const isFavorite = favorites.includes(articleId);
-
-        if (isFavorite) {
-            // TODO: Implémenter la suppression
-            Alert.alert('Info', 'La suppression des favoris sera bientôt disponible');
+        
+        if (checkIsFavorite(articleId)) {
+            await removeFavorite(articleId);
         } else {
-            try {
-                await createUserFavorite(user.id, articleId);
-                setFavorites([...favorites, articleId]);
-                Alert.alert('Succès', 'Ajouté aux favoris');
-            } catch (error) {
-                Alert.alert('Erreur', 'Impossible d\'ajouter aux favoris');
-            }
+            await addFavorite(articleId);
         }
     };
 
     return (
+
         <ScreenContainer>
             <View style={styles.header}>
                 <Typography variant="h1">Search</Typography>
@@ -192,7 +182,7 @@ export default function SearchScreen() {
                         image={item.imageUri}
                         onPress={handlePress}
                         onFavoritePress={activeTab === 'posts' ? handleFavoritePress : undefined}
-                        isFavorite={activeTab === 'posts' ? favorites.includes(item.id_article) : undefined}
+                        isFavorite={activeTab === 'posts' ? checkIsFavorite(item.id_article) : undefined}
                     />
                 )}
                 contentContainerStyle={styles.listContent}

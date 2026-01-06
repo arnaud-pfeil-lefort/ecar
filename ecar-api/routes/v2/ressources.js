@@ -68,6 +68,8 @@ router.get('/user_favorites', userFavoritesCtrl.getUserFavorites);
 router.get('/user_favorites/user/:id_user', userFavoritesCtrl.getUserFavoritesByUser);
 router.get('/user_favorites/:id_user/:id_article', userFavoritesCtrl.getUserFavorite);
 router.post('/user_favorites', userFavoritesCtrl.createUserFavorite);
+router.delete('/user_favorites/:id_user/:id_article', userFavoritesCtrl.deleteUserFavorite);
+
 
 // Engines
 router.get('/engines', enginesCtrl.getEngines);

@@ -1,66 +1,74 @@
 import React from 'react';
-import { Image, StyleSheet, View, Text, Dimensions } from 'react-native';
+import { Image, StyleSheet, View, Text, TouchableOpacity, Dimensions } from 'react-native';
 import { theme } from '@/styles/theme';
+import { Typography } from '../ui/Typography';
 
 export type CarCardCarrousselProps = {
   imageUri?: string;
   name: string;
-  price: string;
+  price: string | number;
+  width?: number;
 };
 
-export default function CarCardCarroussel({ imageUri, name, price }: CarCardCarrousselProps) {
-  return (
-    <View style={styles.wrapper}>
-      <Image
-        source={imageUri ? { uri: imageUri } : require('@/assets/images/porsche.png')}
-        resizeMode="contain"
-        style={styles.image}
-      />
+export default function CarCardCarroussel({ imageUri, name, price, width }: CarCardCarrousselProps) {
+  const displayPrice = typeof price === 'number' ? `${price.toLocaleString()} €` : price;
 
-      <View style={styles.infoOverlay} pointerEvents="none">
-        <Text style={styles.name} numberOfLines={1}>{name}</Text>
-        <Text style={styles.price} numberOfLines={1}>{price}</Text>
-      </View>
+  return (
+    <View style={[styles.wrapper, width ? { width } : null]}>
+        <View style={styles.imageContainer}>
+            <Image
+                source={imageUri ? { uri: imageUri } : require('@/assets/images/porsche.png')}
+                resizeMode="cover"
+                style={styles.image}
+            />
+        </View>
+
+        <View style={styles.infoContainer}>
+            <Typography variant="label" numberOfLines={1} style={styles.name}>{name}</Typography>
+            <Typography variant="label" color={theme.colors.primary_red} style={styles.price}>
+                {displayPrice}
+            </Typography>
+        </View>
+
     </View>
   );
 }
 
+
 const styles = StyleSheet.create({
   wrapper: {
-    width: 140,
-    height: 300,
+    width: 240,
+    height: 180,
     backgroundColor: theme.colors.primary_bg,
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    justifyContent: 'center',
+    borderRadius: theme.radii.md,
+    overflow: 'hidden',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.1,
+    shadowRadius: 10,
+    elevation: 4,
+    borderWidth: 1,
+    borderColor: theme.colors.primary_grey,
+  },
+  imageContainer: {
+    height: 110,
+    width: '100%',
+    backgroundColor: theme.colors.secondary_bg,
   },
   image: {
-    //position: 'absolute',
-    //top: 0,
-    //left: 0,
     width: '100%',
-    height: '50%',
+    height: '100%',
   },
-  infoOverlay: {
-    //backgroundColor: 'rgba(100, 100, 100, 0.2)',
-    width: '100%',
-    height: 40,
-    //position: 'absolute',
-    // bottom: 100, // raise overlay above bottom UI (tab bar)
-    // left: 0,
-    // right: 0,
-    flexDirection: 'column',
+  infoContainer: {
+    padding: theme.spacing.sm,
+    justifyContent: 'center',
+    gap: 8,
   },
   name: {
-    color: theme.colors.primary_text,
-    fontFamily: theme.fonts.montserrat_bold,
-    fontSize: 12,
-    flex: 1,
   },
+
   price: {
-    color: theme.colors.secondary_text,
-    fontFamily: theme.fonts.montserrat_bold,
-    fontSize: 12,
-  },
+    fontSize: 14,
+  }
 });
+

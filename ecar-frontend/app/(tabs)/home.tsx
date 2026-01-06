@@ -1,15 +1,19 @@
 import React, { useEffect, useState } from 'react';
-import { View, StyleSheet, ScrollView, FlatList, Animated, ActivityIndicator } from 'react-native';
+import { View, StyleSheet, ScrollView, FlatList, Animated, ActivityIndicator, TouchableOpacity } from 'react-native';
 import { useRouter } from 'expo-router';
 import { ScreenContainer } from '@/components/ui/ScreenContainer';
 import { Typography } from '@/components/ui/Typography';
 import { ProductCard } from '@/components/ui/ProductCard';
+import CarCardCarroussel from '@/components/car/CarCardCarroussel';
 import { Button } from '@/components/ui/Button';
 import { theme } from '@/styles/theme';
+
 import { getPosts } from '@/ecar-backend/services';
 
 import MaskedView from '@react-native-masked-view/masked-view';
 import { LinearGradient } from 'expo-linear-gradient';
+
+const CARD_WIDTH = 260;
 
 export default function HomeScreen() {
     const router = useRouter();
@@ -47,9 +51,10 @@ export default function HomeScreen() {
 
     // Carousel setup: use items from API duplicated to create an infinite loop effect
     const CAROUSEL_ITEMS = posts.slice(0, 3);
-    const ITEM_WIDTH = 260;
+    const ITEM_WIDTH = CARD_WIDTH + theme.spacing.lg;
     const carouselData = React.useMemo(() => 
         CAROUSEL_ITEMS.length > 0 ? [...CAROUSEL_ITEMS, ...CAROUSEL_ITEMS, ...CAROUSEL_ITEMS] : [],
+
         [CAROUSEL_ITEMS]
     );
     const flatListRef = React.useRef<FlatList<any>>(null);
@@ -124,32 +129,53 @@ export default function HomeScreen() {
                     />
                 </View>
 
-                <View style={styles.section2} >
+                <View style={[styles.section2, { width: '100%' }]} >
                     {carouselData.length > 0 ? (
-                        <FlatList
-                            ref={flatListRef}
-                            data={carouselData}
-                            horizontal
-                            showsHorizontalScrollIndicator={false}
-                            keyExtractor={(item, index) => `${item.id || item.name}-${index}`}
-                            renderItem={({ item }) => (
-                                <View style={styles.carouselItem}>
-                                    <ProductCard
-                                        id={item.id.toString()}
-                                        name={item.name}
-                                        price={item.price}
-                                        image={item.imageUri}
-                                        onPress={handlePress}
-                                        width={ITEM_WIDTH - 20}
-                                    />
-                                </View>
-                            )}
-                            getItemLayout={(data, index) => ({ length: ITEM_WIDTH, offset: ITEM_WIDTH * index, index })}
-                            snapToInterval={ITEM_WIDTH}
-                            decelerationRate="fast"
-                            onMomentumScrollEnd={onCarouselMomentumEnd}
-                        />
+                        <View style={{ position: 'relative', width: '100%' }}>
+                            <FlatList
+                                ref={flatListRef}
+                                data={carouselData}
+                                horizontal
+                                showsHorizontalScrollIndicator={false}
+                                keyExtractor={(item, index) => `${item.id || item.name}-${index}`}
+                                renderItem={({ item }) => (
+                                    <View style={styles.carouselItem}>
+                                        <TouchableOpacity 
+                                            onPress={() => router.push({ pathname: '/(tabs)/search/car', params: { id: item.id } })}
+                                            activeOpacity={0.9}
+                                        >
+                                            <CarCardCarroussel
+                                                name={item.name}
+                                                price={item.price} 
+                                                imageUri={item.imageUri} 
+                                                width={CARD_WIDTH - 20}
+                                            />
+                                        </TouchableOpacity>
+                                    </View>
+                                )}
+                                getItemLayout={(data, index) => ({ length: ITEM_WIDTH, offset: ITEM_WIDTH * index, index })}
+                                snapToInterval={ITEM_WIDTH}
+                                decelerationRate="fast"
+                                onMomentumScrollEnd={onCarouselMomentumEnd}
+                                contentContainerStyle={{ paddingHorizontal: theme.spacing.md }}
+                            />
+                            {/* Gradient fade overlay - left */}
+                            <LinearGradient
+                                colors={[theme.colors.primary_bg, 'rgba(253, 253, 247, 0)']}
+                                start={{ x: 0, y: 0 }}
+                                end={{ x: 1, y: 0 }}
+                                style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 40, zIndex: 10, pointerEvents: 'none' }}
+                            />
+                            {/* Gradient fade overlay - right */}
+                            <LinearGradient
+                                colors={['rgba(253, 253, 247, 0)', theme.colors.primary_bg]}
+                                start={{ x: 0, y: 0 }}
+                                end={{ x: 1, y: 0 }}
+                                style={{ position: 'absolute', right: 0, top: 0, bottom: 0, width: 40, zIndex: 10, pointerEvents: 'none' }}
+                            />
+                        </View>
                     ) : (
+
                         <Typography variant="body" color={theme.colors.secondary_text}>
                             Aucun post disponible
                         </Typography>
@@ -211,7 +237,7 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
     scrollContent: {
         paddingBottom: theme.spacing.xl,
-        height: '80%',
+        flexGrow: 1,
     },
     header: {
         marginBottom: theme.spacing.xl,
@@ -221,22 +247,20 @@ const styles = StyleSheet.create({
         marginBottom: 0,
         alignItems: 'center',
         justifyContent: 'center',
-        height: '80%',
-        // backgroundColor: theme.colors.primary_red,
+        minHeight: 400,
     },
     section2: {
         marginBottom: theme.spacing.xl,
         alignItems: 'center',
         justifyContent: 'center',
-        height: '20%',
-        // backgroundColor: theme.colors.secondary_red,
+        paddingVertical: theme.spacing.md,
     },
     carouselItem: {
-        width: 260,
-        marginRight: theme.spacing.md,
-        alignItems: 'center',
-        justifyContent: 'center',
+        width: CARD_WIDTH,
+        marginRight: theme.spacing.lg,
+        paddingVertical: 10,
     },
+
     image: {
         width: 320,
         height: 160,
