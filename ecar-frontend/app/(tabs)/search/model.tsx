@@ -1,10 +1,9 @@
-import React, { useRef, useState, useEffect, useMemo } from 'react';
-import { View, Text, StyleSheet, Image, Dimensions, TouchableOpacity, ScrollView, Button, Touchable, Animated, FlatList } from 'react-native';
+import React, { useRef, useState, useEffect } from 'react';
+import { View, Text, StyleSheet, Image, Dimensions, TouchableOpacity, ScrollView, Animated } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { theme } from '@/styles/theme';
-import CarCardCarroussel from '@/components/car/CarCardCarroussel';
 import { LinearGradient } from 'expo-linear-gradient';
-import { getPost, getPosts } from '@/ecar-backend/services';
+import { getPost } from '@/ecar-backend/services';
 import { Ionicons } from '@expo/vector-icons';
 
 const { width, height } = Dimensions.get('window');
@@ -14,11 +13,9 @@ export default function CarScreen() {
     const router = useRouter();
     const id = String(params.id || '1');
     const [car, setCar] = useState<any>(null);
-    const [allCars, setAllCars] = useState<any[]>([]);
 
     useEffect(() => {
         getPost(id).then(setCar);
-        getPosts().then(setAllCars);
     }, [id]);
 
     const couleurs = ['#E6E6E6', '#E63946', '#023BED', '#00ffa2ff'];
@@ -56,24 +53,6 @@ export default function CarScreen() {
     const translateY = anim.interpolate({ inputRange: [0, 1], outputRange: [startOffset, endOffset] });
     const scale = anim.interpolate({ inputRange: [0, 1], outputRange: [0.8, 0.9] });
     const overlayOpacity = anim.interpolate({ inputRange: [0, 0.9, 1], outputRange: [1, 1, 0] });
-
-    const [query, setQuery] = useState('');
-    const [filterFuel, setFilterFuel] = useState<string | null>(null);
-
-    const filtered = useMemo(() => {
-            return allCars.filter(c => {
-                if (filterFuel && c.fuel !== filterFuel) return false;
-                if (!query) return true;
-                const q = query.toLowerCase();
-                return c.name.toLowerCase().includes(q) || c.price.toLowerCase().includes(q);
-            });
-        }, [query, filterFuel, allCars]);
-
-    const renderItem = ({ item }: { item: any }) => (
-            <TouchableOpacity onPress={() => router.push({ pathname: '/(tabs)/search/car', params: { id: item.id } })}>
-                <CarCardCarroussel name={item.name} price={item.price} imageUri={item.imageUri} />
-            </TouchableOpacity>
-        );
 
     if (!car) return <View style={{flex:1, backgroundColor: theme.colors.primary_bg}} />;
 
@@ -150,37 +129,6 @@ export default function CarScreen() {
                     </View>
                 </View>
 
-                <View style={styles.sep} />
-
-                <View style={{ marginTop: 20, marginBottom: 20, width: '100%' }}>
-                    <Text style={{ fontSize: 24, color: theme.colors.primary_text, fontFamily: theme.fonts.karantina_regular, marginTop: 16, opacity: 0.8 }}>Offres disponible</Text>
-                    <View style={{ position: 'relative', width: '100%' }}>
-                        <FlatList
-                            style={styles.carrouselContainer}
-                            data={filtered}
-                            keyExtractor={i => i.id}
-                            renderItem={renderItem}
-                            horizontal
-                            showsHorizontalScrollIndicator={false}
-                            contentContainerStyle={{ paddingHorizontal: 0 }}
-                        />
-                        {/* Gradient fade overlay - left */}
-                        <LinearGradient
-                            colors={[theme.colors.primary_bg, 'rgba(253, 253, 247, 0)']}
-                            start={{ x: 0, y: 0 }}
-                            end={{ x: 0.5, y: 0 }}
-                            style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 40, zIndex: 10, pointerEvents: 'none' }}
-                        />
-                        {/* Gradient fade overlay - right */}
-                        <LinearGradient
-                            colors={['rgba(253, 253, 247, 0)', theme.colors.primary_bg]}
-                            start={{ x: 0.5, y: 0 }}
-                            end={{ x: 1, y: 0 }}
-                            style={{ position: 'absolute', right: 0, top: 0, bottom: 0, width: 40, zIndex: 10, pointerEvents: 'none' }}
-                        />
-                    </View>
-                </View>
-
             </Animated.View>
 
         </View>
@@ -228,7 +176,4 @@ const styles = StyleSheet.create({
     tileLabel: { fontSize: 12, color: theme.colors.primary_text, opacity: 0.7, fontFamily: theme.fonts.montserrat_thin },
     tileValue: { fontSize: 32, color: theme.colors.primary_text, fontFamily: theme.fonts.karantina_regular, marginTop: 8, alignSelf: 'flex-end', opacity: 0.75 },
     tileValueLarge: { fontSize: 32, color: theme.colors.primary_text, fontFamily: theme.fonts.karantina_regular, marginTop: 8, alignSelf: 'flex-end', opacity: 0.75 },
-    carrouselContainer: { marginTop: 10, width: '100%', height: 250, backgroundColor: theme.colors.primary_grey, gap: 120 },
-
-    // imageBento: { objectFit: 'fill'}
 });

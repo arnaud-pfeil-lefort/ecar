@@ -15,3 +15,16 @@ export async function findByEmail(email) {
 export async function create(data) {
     return User.create(data);
 }
+
+export async function update(id, data) {
+    const user = await User.findByPk(id);
+    if (!user) return null;
+    return user.update(data);
+}
+
+export async function destroy(id) {
+    const user = await User.findByPk(id);
+    if (!user) return null;
+    await user.destroy();
+    return true;
+}

@@ -4,6 +4,8 @@ import { useEffect } from "react";
 import React from "react";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { FavoritesProvider } from "@/contexts/FavoritesContext";
+import { CartProvider } from "@/contexts/CartContext";
+import { ToastProvider } from "@/contexts/ToastContext";
 
 SplashScreen.preventAutoHideAsync();
 
@@ -22,9 +24,13 @@ export default function RootLayout() {
 
   return (
     <AuthProvider>
-      <FavoritesProvider>
-        <Slot />
-      </FavoritesProvider>
+      <ToastProvider>
+        <FavoritesProvider>
+          <CartProvider>
+            <Slot />
+          </CartProvider>
+        </FavoritesProvider>
+      </ToastProvider>
     </AuthProvider>
   );
 }

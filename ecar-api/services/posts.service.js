@@ -36,3 +36,16 @@ export async function findById(id) {
 export async function create(data) {
     return Post.create(data);
 }
+
+export async function update(id, data) {
+    const post = await Post.findByPk(id);
+    if (!post) return null;
+    return post.update(data);
+}
+
+export async function destroy(id) {
+    const post = await Post.findByPk(id);
+    if (!post) return null;
+    await post.destroy();
+    return true;
+}

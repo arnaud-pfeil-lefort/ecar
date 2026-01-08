@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, StyleSheet, TouchableOpacity, ScrollView, Alert } from 'react-native';
+import { View, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
 import { useRouter } from 'expo-router';
 import { ScreenContainer } from '../../components/ui/ScreenContainer';
 import { Typography } from '../../components/ui/Typography';
@@ -8,10 +8,12 @@ import { Button } from '../../components/ui/Button';
 import { theme } from '../../styles/theme';
 import { register as apiRegister } from '@/ecar-backend/services';
 import { useAuth } from '@/contexts/AuthContext';
+import { useToast } from '@/contexts/ToastContext';
 
 export default function RegisterScreen() {
   const router = useRouter();
   const { login } = useAuth();
+  const { showToast } = useToast();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -19,7 +21,17 @@ export default function RegisterScreen() {
 
   const handleRegister = async () => {
     if (!name || !email || !password) {
-      Alert.alert('Error', 'Please fill in all fields');
+      showToast('Veuillez remplir tous les champs', 'error');
+      return;
+    }
+
+    if (password.length < 6) {
+      showToast('Le mot de passe doit contenir au moins 6 caractères', 'error');
+      return;
+    }
+
+    if (!email.includes('@')) {
+      showToast('Veuillez entrer un email valide', 'error');
       return;
     }
     
@@ -28,12 +40,14 @@ export default function RegisterScreen() {
       const user = await apiRegister(name, email, password);
       if (user) {
         await login(user);
-        router.replace('/(tabs)/home');
+        showToast('Compte créé avec succès !', 'success');
+        setTimeout(() => router.replace('/(tabs)/home'), 500);
       } else {
-        Alert.alert('Error', 'Registration failed');
+        showToast('Échec de l\'inscription. Cet email est peut-être déjà utilisé.', 'error');
       }
     } catch (error: any) {
-      Alert.alert('Error', error?.message || 'Registration failed. Please try again.');
+      const message = error?.message || 'Échec de l\'inscription. Veuillez réessayer.';
+      showToast(message, 'error');
     } finally {
       setLoading(false);
     }

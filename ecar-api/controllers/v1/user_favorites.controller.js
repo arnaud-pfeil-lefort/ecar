@@ -1,4 +1,4 @@
-import { findAll, findById, create } from '#root/services/user_favorites.service.js';
+import { findAll, findById, create, remove } from '#root/services/user_favorites.service.js';
 import { serializeUserFavoritesList, serializeUserFavorite } from '#root/serializers/v1/user_favorites.serializer.js';
 
 export async function getUserFavorites(req, res, next) {
@@ -15,7 +15,17 @@ export async function getUserFavorite(req, res, next) {
 export async function createUserFavorite(req, res, next) {
     try {
         const item = await create(req.body);
-        res.status(201).json(serializeUserFavorite(item));
+        res.status(201).json({ data: serializeUserFavorite(item) });
+    } catch (err) {
+        next(err);
+    }
+}
+
+export async function deleteUserFavorite(req, res, next) {
+    try {
+        const result = await remove({ id_user: req.params.id_user, id_article: req.params.id_article });
+        if (!result) return res.status(404).json({ error: 'Not found' });
+        return res.status(204).send();
     } catch (err) {
         next(err);
     }

@@ -1,13 +1,15 @@
 import React from 'react';
-import { View, StyleSheet, Image, TouchableOpacity } from 'react-native';
+import { View, StyleSheet, Image, TouchableOpacity, Dimensions } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { theme } from '../../styles/theme';
 import { Typography } from './Typography';
-import { IconButton } from './IconButton';
+
+const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
 interface CarCardProps {
   id: string;
   name: string;
-  price: number;
+  price: number | string;
   image: string;
   onRemove: (id: string) => void;
   onPress: (id: string) => void;
@@ -21,30 +23,34 @@ export const CarCard: React.FC<CarCardProps> = ({
   onRemove,
   onPress 
 }) => {
+  const displayPrice = typeof price === 'number' ? `${price.toLocaleString()} €` : price;
+
   return (
     <TouchableOpacity 
       style={styles.container} 
       onPress={() => onPress(id)}
-      activeOpacity={0.9}
+      activeOpacity={0.7}
     >
       <View style={styles.imageContainer}>
-        {/* In a real app, use a proper image component with fallback */}
         <Image source={{ uri: image }} style={styles.image} resizeMode="cover" />
+        {/* Remove button overlay */}
+        <TouchableOpacity 
+          style={styles.removeButton}
+          onPress={(e) => {
+            e.stopPropagation();
+            onRemove(id);
+          }}
+          activeOpacity={0.8}
+        >
+          <Ionicons name="heart" size={18} color={theme.colors.primary_red} />
+        </TouchableOpacity>
       </View>
       
       <View style={styles.content}>
-        <View style={styles.info}>
-          <Typography variant="label" numberOfLines={1}>{name}</Typography>
-          <Typography variant="body" color={theme.colors.primary_red}>
-            ${price.toLocaleString()}
-          </Typography>
-        </View>
-        
-        <IconButton 
-          icon="heart" 
-          color={theme.colors.primary_red} 
-          onPress={() => onRemove(id)} 
-        />
+        <Typography variant="body" numberOfLines={1} style={styles.name}>{name}</Typography>
+        <Typography variant="label" color={theme.colors.primary_text} style={styles.price}>
+          {displayPrice}
+        </Typography>
       </View>
     </TouchableOpacity>
   );
@@ -52,32 +58,49 @@ export const CarCard: React.FC<CarCardProps> = ({
 
 const styles = StyleSheet.create({
   container: {
+    flexDirection: 'row',
     backgroundColor: '#FFFFFF',
-    borderRadius: theme.radii.md,
-    marginBottom: theme.spacing.md,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.05,
-    shadowRadius: 8,
-    elevation: 2,
-    overflow: 'hidden',
+    borderRadius: 16,
+    marginBottom: 12,
+    padding: 12,
+    alignItems: 'center',
   },
   imageContainer: {
-    height: 150,
+    width: 100,
+    height: 80,
+    borderRadius: 12,
+    overflow: 'hidden',
     backgroundColor: theme.colors.secondary_bg,
+    position: 'relative',
   },
   image: {
     width: '100%',
     height: '100%',
   },
-  content: {
-    padding: theme.spacing.md,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
+  removeButton: {
+    position: 'absolute',
+    top: 6,
+    right: 6,
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    backgroundColor: 'rgba(255,255,255,0.95)',
+    justifyContent: 'center',
     alignItems: 'center',
   },
-  info: {
+  content: {
     flex: 1,
-    marginRight: theme.spacing.sm,
+    marginLeft: 14,
+    justifyContent: 'center',
+    gap: 4,
+  },
+  name: {
+    fontSize: 15,
+    fontFamily: theme.fonts.montserrat_regular,
+    color: theme.colors.primary_text,
+  },
+  price: {
+    fontSize: 16,
+    fontFamily: theme.fonts.montserrat_bold,
   },
 });

@@ -1,10 +1,10 @@
 import React from 'react';
 import { View, StyleSheet, ScrollView } from 'react-native';
 import { useRouter } from 'expo-router';
-import { ScreenContainer } from '../../components/ui/ScreenContainer';
-import { Typography } from '../../components/ui/Typography';
-import { Button } from '../../components/ui/Button';
-import { theme } from '../../styles/theme';
+import { ScreenContainer } from '../../../components/ui/ScreenContainer';
+import { Typography } from '../../../components/ui/Typography';
+import { Button } from '../../../components/ui/Button';
+import { theme } from '../../../styles/theme';
 import { useAuth } from '@/contexts/AuthContext';
 
 export default function ProfileScreen() {
@@ -16,6 +16,10 @@ export default function ProfileScreen() {
     router.replace('/(auth)/login');
   };
 
+  const handleEditProfile = () => {
+    router.push('/(tabs)/profile/edit-profile');
+  };
+
   const getInitials = () => {
     if (!user?.username) return 'U';
     return user.username.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
@@ -25,7 +29,7 @@ export default function ProfileScreen() {
     <ScreenContainer>
       <ScrollView showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
-          <Typography variant="h1">My Profile</Typography>
+          <Typography variant="h1">Mon Profil</Typography>
         </View>
 
         <View style={styles.profileCard}>
@@ -36,7 +40,7 @@ export default function ProfileScreen() {
           </View>
           
           <View style={styles.userInfo}>
-            <Typography variant="h2" center>{user?.username || 'Guest'}</Typography>
+            <Typography variant="h2" center>{user?.username || 'Invité'}</Typography>
             <Typography variant="body" center color={theme.colors.secondary_text}>{user?.email || ''}</Typography>
             {user?.address && (
               <Typography variant="caption" center color={theme.colors.secondary_text}>{user.address}</Typography>
@@ -45,13 +49,13 @@ export default function ProfileScreen() {
         </View>
 
         <View style={styles.section}>
-          <Typography variant="label" style={styles.sectionTitle}>Account Settings</Typography>
+          <Typography variant="label" style={styles.sectionTitle}>Paramètres du compte</Typography>
           
           <Button 
-            title="Edit Profile" 
+            title="Modifier le profil" 
             variant="secondary" 
             style={styles.menuButton}
-            onPress={() => {}}
+            onPress={handleEditProfile}
           />
           <Button 
             title="Notifications" 
@@ -60,7 +64,7 @@ export default function ProfileScreen() {
             onPress={() => {}}
           />
           <Button 
-            title="Privacy & Security" 
+            title="Confidentialité & Sécurité" 
             variant="secondary" 
             style={styles.menuButton}
             onPress={() => {}}
@@ -69,7 +73,7 @@ export default function ProfileScreen() {
 
         <View style={styles.section}>
           <Button 
-            title="Logout" 
+            title="Déconnexion" 
             variant="outline" 
             onPress={handleLogout}
           />

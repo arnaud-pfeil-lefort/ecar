@@ -4,8 +4,12 @@ import { Ionicons } from '@expo/vector-icons';
 import { theme } from '../../styles/theme';
 import { Typography } from './Typography';
 
+const { width: SCREEN_WIDTH } = Dimensions.get('window');
+const CARD_WIDTH = (SCREEN_WIDTH - 48) / 2; // 2 columns with padding
+
 interface ProductCardProps {
   id: string;
+  type: 'post' | 'model';
   name: string;
   price: string | number;
   image: string;
@@ -17,6 +21,7 @@ interface ProductCardProps {
 
 export const ProductCard: React.FC<ProductCardProps> = ({ 
   id, 
+  type,
   name, 
   price, 
   image, 
@@ -29,21 +34,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
   return (
     <TouchableOpacity 
-      style={[styles.container, width ? { width } : null]} 
+      style={[styles.container, width ? { width } : { width: CARD_WIDTH }]} 
       onPress={() => onPress(id)}
-      activeOpacity={0.9}
+      activeOpacity={0.7}
     >
       <View style={styles.imageContainer}>
         <Image source={{ uri: image }} style={styles.image} resizeMode="cover" />
-      </View>
-      
-      <View style={styles.content}>
-        <View style={styles.textContainer}>
-          <Typography variant="label" numberOfLines={2} style={styles.name}>{name}</Typography>
-          <Typography variant="h3" color={theme.colors.primary_red} style={styles.price}>
-            {displayPrice}
-          </Typography>
-        </View>
         {onFavoritePress && (
           <TouchableOpacity 
             style={styles.favoriteButton}
@@ -51,14 +47,23 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               e.stopPropagation();
               onFavoritePress(id);
             }}
-            activeOpacity={0.7}
+            activeOpacity={0.8}
           >
             <Ionicons 
               name={isFavorite ? "heart" : "heart-outline"} 
-              size={24} 
-              color={isFavorite ? theme.colors.primary_red : "#6B7280"} 
+              size={20} 
+              color={isFavorite ? theme.colors.primary_red : "#FFFFFF"} 
             />
           </TouchableOpacity>
+        )}
+      </View>
+      
+      <View style={styles.content}>
+        <Typography variant="body" numberOfLines={1} style={styles.name}>{name}</Typography>
+        {type === 'post' && (
+          <Typography variant="label" color={theme.colors.primary_text} style={styles.price}>
+            {displayPrice}
+          </Typography>
         )}
       </View>
     </TouchableOpacity>
@@ -67,46 +72,45 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: theme.radii.md,
     marginBottom: theme.spacing.md,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.05,
-    shadowRadius: 8,
-    elevation: 2,
-    overflow: 'hidden',
     flex: 1,
+    maxWidth: CARD_WIDTH,
   },
   imageContainer: {
-    height: 140,
+    height: 160,
+    borderRadius: 12,
+    overflow: 'hidden',
     backgroundColor: theme.colors.secondary_bg,
+    position: 'relative',
   },
   image: {
     width: '100%',
     height: '100%',
   },
-  content: {
-    padding: theme.spacing.md,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
+  favoriteButton: {
+    position: 'absolute',
+    top: 8,
+    right: 8,
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: 'rgba(0,0,0,0.3)',
+    justifyContent: 'center',
     alignItems: 'center',
   },
-  textContainer: {
-    flex: 1,
-    gap: 4,
-    paddingRight: theme.spacing.sm,
+  content: {
+    paddingTop: 10,
+    paddingHorizontal: 2,
+    gap: 2,
   },
   name: {
-    fontSize: 14,
-    fontWeight: '600',
+    fontSize: 13,
+    fontFamily: theme.fonts.montserrat_regular,
+    color: theme.colors.primary_text,
     lineHeight: 18,
   },
   price: {
-    fontSize: 16,
-    fontWeight: 'bold',
-  },
-  favoriteButton: {
-    padding: 4,
+    fontSize: 14,
+    fontFamily: theme.fonts.montserrat_bold,
   },
 });

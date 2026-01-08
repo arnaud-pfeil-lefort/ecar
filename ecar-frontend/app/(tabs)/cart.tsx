@@ -1,5 +1,5 @@
-import React, { useState, useMemo } from 'react';
-import { View, StyleSheet, FlatList } from 'react-native';
+import React, { useEffect } from 'react';
+import { View, StyleSheet, FlatList, ActivityIndicator } from 'react-native';
 import { useRouter } from 'expo-router';
 import { ScreenContainer } from '../../components/ui/ScreenContainer';
 import { Typography } from '../../components/ui/Typography';
@@ -7,48 +7,88 @@ import { Button } from '../../components/ui/Button';
 import { CartItem } from '../../components/ui/CartItem';
 import { EmptyState } from '../../components/ui/EmptyState';
 import { theme } from '../../styles/theme';
-
-// Mock data
-const MOCK_CART = [
-  { id: '1', name: 'Tesla Wall Connector', price: 400, image: 'https://images.unsplash.com/photo-1593941707882-a5bba14938c7?q=80&w=1000&auto=format&fit=crop', quantity: 1 },
-  { id: '2', name: 'All-Weather Interior Liners', price: 225, image: 'https://images.unsplash.com/photo-1600661653561-629509216228?q=80&w=1000&auto=format&fit=crop', quantity: 2 },
-];
+import { useCart } from '../../contexts/CartContext';
+import { useAuth } from '../../contexts/AuthContext';
 
 export default function CartScreen() {
   const router = useRouter();
-  const [cartItems, setCartItems] = useState(MOCK_CART);
+  const { user } = useAuth();
+  const { 
+    cartItems, 
+    updateQuantity, 
+    removeFromCart, 
+    getTotal, 
+    isLoading, 
+    refreshCart 
+  } = useCart();
 
-  const total = useMemo(() => {
-    return cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-  }, [cartItems]);
+  useEffect(() => {
+    refreshCart();
+  }, []);
 
-  const handleIncrement = (id: string) => {
-    setCartItems(prev => prev.map(item => 
-      item.id === id ? { ...item, quantity: item.quantity + 1 } : item
-    ));
+  const total = getTotal();
+  const itemCount = cartItems.reduce((acc, item) => acc + item.quantity, 0);
+
+  const handleIncrement = async (id: string) => {
+    const item = cartItems.find(i => i.id === id);
+    if (item) {
+      await updateQuantity(item.id_article, item.quantity + 1);
+    }
   };
 
-  const handleDecrement = (id: string) => {
-    setCartItems(prev => prev.map(item => 
-      item.id === id && item.quantity > 1 ? { ...item, quantity: item.quantity - 1 } : item
-    ));
+  const handleDecrement = async (id: string) => {
+    const item = cartItems.find(i => i.id === id);
+    if (item && item.quantity > 1) {
+      await updateQuantity(item.id_article, item.quantity - 1);
+    }
   };
 
-  const handleRemove = (id: string) => {
-    setCartItems(prev => prev.filter(item => item.id !== id));
+  const handleRemove = async (id: string) => {
+    const item = cartItems.find(i => i.id === id);
+    if (item) {
+      await removeFromCart(item.id_article);
+    }
   };
 
   const handleCheckout = () => {
     // Proceed to checkout
-    console.log('Checkout');
+    console.log('Checkout with total:', total);
   };
+
+  if (!user) {
+    return (
+      <ScreenContainer>
+        <View style={styles.header}>
+          <Typography variant="h1">Mon Panier</Typography>
+        </View>
+        <EmptyState
+          icon="person-outline"
+          title="Connexion requise"
+          message="Veuillez vous connecter pour voir votre panier."
+        />
+      </ScreenContainer>
+    );
+  }
+
+  if (isLoading) {
+    return (
+      <ScreenContainer>
+        <View style={styles.header}>
+          <Typography variant="h1">Mon Panier</Typography>
+        </View>
+        <View style={styles.loadingContainer}>
+          <ActivityIndicator size="large" color={theme.colors.primary_text} />
+        </View>
+      </ScreenContainer>
+    );
+  }
 
   return (
     <ScreenContainer>
       <View style={styles.header}>
-        <Typography variant="h1">My Cart</Typography>
+        <Typography variant="h1">Mon Panier</Typography>
         <Typography variant="body" color={theme.colors.secondary_text}>
-          {cartItems.reduce((acc, item) => acc + item.quantity, 0)} items
+          {itemCount} {itemCount > 1 ? 'articles' : 'article'}
         </Typography>
       </View>
 
@@ -75,11 +115,11 @@ export default function CartScreen() {
 
           <View style={styles.footer}>
             <View style={styles.summaryRow}>
-              <Typography variant="body" color={theme.colors.secondary_text}>Subtotal</Typography>
-              <Typography variant="h2">${total.toLocaleString()}</Typography>
+              <Typography variant="body" color={theme.colors.secondary_text}>Sous-total</Typography>
+              <Typography variant="h2">{total.toLocaleString('fr-FR')} €</Typography>
             </View>
             <Button 
-              title="Checkout" 
+              title="Passer commande" 
               onPress={handleCheckout}
             />
           </View>
@@ -87,8 +127,8 @@ export default function CartScreen() {
       ) : (
         <EmptyState
           icon="cart-outline"
-          title="Your Cart is Empty"
-          message="Looks like you haven't added anything yet."
+          title="Votre panier est vide"
+          message="Vous n'avez pas encore ajouté d'articles."
         />
       )}
     </ScreenContainer>
@@ -100,7 +140,12 @@ const styles = StyleSheet.create({
     marginBottom: theme.spacing.lg,
   },
   list: {
-    paddingBottom: 100, // Space for footer
+    paddingBottom: 100,
+  },
+  loadingContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   footer: {
     position: 'absolute',

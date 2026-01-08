@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, StyleSheet, TouchableOpacity, Alert } from 'react-native';
+import { View, StyleSheet, TouchableOpacity } from 'react-native';
 import { useRouter } from 'expo-router';
 import { ScreenContainer } from '../../components/ui/ScreenContainer';
 import { Typography } from '../../components/ui/Typography';
@@ -8,17 +8,19 @@ import { Button } from '../../components/ui/Button';
 import { theme } from '../../styles/theme';
 import { login as apiLogin } from '@/ecar-backend/services';
 import { useAuth } from '@/contexts/AuthContext';
+import { useToast } from '@/contexts/ToastContext';
 
 export default function LoginScreen() {
   const router = useRouter();
   const { login } = useAuth();
+  const { showToast } = useToast();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
 
   const handleLogin = async () => {
     if (!email || !password) {
-      Alert.alert('Error', 'Please fill in all fields');
+      showToast('Veuillez remplir tous les champs', 'error');
       return;
     }
     
@@ -27,12 +29,14 @@ export default function LoginScreen() {
       const user = await apiLogin(email, password);
       if (user) {
         await login(user);
-        router.replace('/(tabs)/home');
+        showToast('Connexion réussie !', 'success');
+        setTimeout(() => router.replace('/(tabs)/home'), 500);
       } else {
-        Alert.alert('Error', 'Invalid credentials');
+        showToast('Email ou mot de passe incorrect', 'error');
       }
-    } catch (error) {
-      Alert.alert('Error', 'Login failed. Please try again.');
+    } catch (error: any) {
+      const message = error?.message || 'Échec de la connexion. Veuillez réessayer.';
+      showToast(message, 'error');
     } finally {
       setLoading(false);
     }

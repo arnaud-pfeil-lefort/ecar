@@ -11,3 +11,16 @@ export async function findById(id) {
 export async function create(data) {
     return Article.create(data);
 }
+
+export async function update(id, data) {
+    const article = await Article.findByPk(id);
+    if (!article) return null;
+    return article.update(data);
+}
+
+export async function destroy(id) {
+    const article = await Article.findByPk(id);
+    if (!article) return null;
+    await article.destroy();
+    return true;
+}

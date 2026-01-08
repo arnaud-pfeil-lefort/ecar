@@ -1,5 +1,5 @@
 import React, { useMemo, useState, useEffect } from 'react';
-import { View, StyleSheet, FlatList, ScrollView, TouchableOpacity, Image, Alert } from 'react-native';
+import { View, StyleSheet, FlatList, ScrollView, TouchableOpacity, Image, Alert, Dimensions } from 'react-native';
 import { useRouter } from 'expo-router';
 import { ScreenContainer } from '@/components/ui/ScreenContainer';
 import { Typography } from '@/components/ui/Typography';
@@ -9,6 +9,9 @@ import { theme } from '@/styles/theme';
 import { getPosts, getBrands } from '@/ecar-backend/services';
 import { useAuth } from '@/contexts/AuthContext';
 import { useFavorites } from '@/contexts/FavoritesContext';
+import { Ionicons } from '@expo/vector-icons';
+
+const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
 type TabType = 'posts' | 'models';
 
@@ -91,17 +94,28 @@ export default function SearchScreen() {
 
         <ScreenContainer>
             <View style={styles.header}>
-                <Typography variant="h1">Search</Typography>
+                <Typography variant="h1">Rechercher</Typography>
                 
-                {/* Tabs */}
+                {/* Search Input with icon */}
+                <View style={styles.searchContainer}>
+                    <Ionicons name="search" size={20} color={theme.colors.secondary_text} style={styles.searchIcon} />
+                    <Input
+                        placeholder={activeTab === 'posts' ? "Rechercher une voiture..." : "Rechercher un modèle..."}
+                        value={query}
+                        onChangeText={setQuery}
+                        style={styles.searchInput}
+                    />
+                </View>
+
+                {/* Tabs - Pill style */}
                 <View style={styles.tabsContainer}>
                     <TouchableOpacity 
                         style={[styles.tab, activeTab === 'posts' && styles.tabActive]}
                         onPress={() => setActiveTab('posts')}
                     >
                         <Typography 
-                            variant="label" 
-                            color={activeTab === 'posts' ? theme.colors.primary_bg : theme.colors.primary_text}
+                            variant="body" 
+                            color={activeTab === 'posts' ? '#FFFFFF' : theme.colors.secondary_text}
                             style={styles.tabText}
                         >
                             Voitures
@@ -112,32 +126,26 @@ export default function SearchScreen() {
                         onPress={() => setActiveTab('models')}
                     >
                         <Typography 
-                            variant="label" 
-                            color={activeTab === 'models' ? theme.colors.primary_bg : theme.colors.primary_text}
+                            variant="body" 
+                            color={activeTab === 'models' ? '#FFFFFF' : theme.colors.secondary_text}
                             style={styles.tabText}
                         >
                             Modèles
                         </Typography>
                     </TouchableOpacity>
                 </View>
-
-                <Input
-                    placeholder={activeTab === 'posts' ? "Rechercher une voiture..." : "Rechercher un modèle..."}
-                    value={query}
-                    onChangeText={setQuery}
-                    style={styles.searchInput}
-                />
             </View>
 
+            {/* Brand Filters - Chips style */}
             <View style={styles.filtersContainer}>
                 <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filtersContent}>
                     <TouchableOpacity 
-                        style={[styles.filterButton, !filterBrand && styles.filterActive]} 
+                        style={[styles.filterChip, !filterBrand && styles.filterChipActive]} 
                         onPress={() => setFilterBrand(null)}
                     >
                         <Typography 
-                            variant="label" 
-                            color={!filterBrand ? '#FFFFFF' : theme.colors.primary_text}
+                            variant="body" 
+                            color={!filterBrand ? '#FFFFFF' : theme.colors.secondary_text}
                             style={styles.filterText}
                         >
                             Tous
@@ -148,7 +156,7 @@ export default function SearchScreen() {
                         return (
                             <TouchableOpacity 
                                 key={brand.id} 
-                                style={[styles.filterButtonWithLogo, isActive && styles.filterActive]} 
+                                style={[styles.filterChip, isActive && styles.filterChipActive]} 
                                 onPress={() => setFilterBrand(brand.name)}
                             >
                                 {brand.logo && (
@@ -159,8 +167,8 @@ export default function SearchScreen() {
                                     />
                                 )}
                                 <Typography 
-                                    variant="label" 
-                                    color={isActive ? '#FFFFFF' : theme.colors.primary_text}
+                                    variant="body" 
+                                    color={isActive ? '#FFFFFF' : theme.colors.secondary_text}
                                     style={styles.filterText}
                                 >
                                     {brand.name}
@@ -171,12 +179,20 @@ export default function SearchScreen() {
                 </ScrollView>
             </View>
 
+            {/* Results count */}
+            <View style={styles.resultsHeader}>
+                <Typography variant="body" color={theme.colors.secondary_text}>
+                    {filtered.length} résultat{filtered.length > 1 ? 's' : ''}
+                </Typography>
+            </View>
+
             <FlatList
                 data={filtered}
                 keyExtractor={(item: any) => item.id.toString()}
                 renderItem={({ item }) => (
                     <ProductCard
                         id={item.id.toString()}
+                        type={activeTab === 'posts' ? 'post' : 'model'}
                         name={item.name}
                         price={item.price}
                         image={item.imageUri}
@@ -196,74 +212,79 @@ export default function SearchScreen() {
 
 const styles = StyleSheet.create({
     header: {
-        marginBottom: theme.spacing.md,
+        marginBottom: theme.spacing.sm,
+    },
+    searchContainer: {
+        position: 'relative',
+        marginTop: theme.spacing.md,
+    },
+    searchIcon: {
+        position: 'absolute',
+        left: 14,
+        top: 14,
+        zIndex: 1,
+    },
+    searchInput: {
+        paddingLeft: 44,
+        marginBottom: 0,
     },
     tabsContainer: {
         flexDirection: 'row',
-        gap: theme.spacing.sm,
+        gap: 8,
         marginTop: theme.spacing.md,
-        marginBottom: theme.spacing.md,
+        backgroundColor: theme.colors.secondary_bg,
+        borderRadius: 25,
+        padding: 4,
     },
     tab: {
         flex: 1,
-        paddingVertical: theme.spacing.sm,
+        paddingVertical: 10,
         paddingHorizontal: theme.spacing.md,
-        borderRadius: 20,
-        borderWidth: 1,
-        borderColor: theme.colors.primary_grey,
+        borderRadius: 22,
         backgroundColor: 'transparent',
         alignItems: 'center',
     },
     tabActive: {
         backgroundColor: theme.colors.primary_text,
-        borderColor: theme.colors.primary_text,
     },
     tabText: {
-        marginBottom: 0,
-    },
-    searchInput: {
-        marginBottom: 0,
+        fontSize: 14,
+        fontFamily: theme.fonts.montserrat_regular,
     },
     filtersContainer: {
-        marginBottom: theme.spacing.lg,
+        marginBottom: theme.spacing.md,
     },
     filtersContent: {
-        gap: theme.spacing.sm,
+        gap: 8,
+        paddingVertical: 4,
     },
-    filterButton: {
-        paddingHorizontal: theme.spacing.md,
-        paddingVertical: theme.spacing.xs,
-        borderRadius: 20,
-        borderWidth: 1,
-        borderColor: theme.colors.primary_grey,
-        backgroundColor: 'transparent',
-    },
-    filterButtonWithLogo: {
+    filterChip: {
         flexDirection: 'row',
         alignItems: 'center',
-        gap: 8,
-        paddingHorizontal: theme.spacing.md,
-        paddingVertical: theme.spacing.xs,
+        gap: 6,
+        paddingHorizontal: 14,
+        paddingVertical: 8,
         borderRadius: 20,
-        borderWidth: 1,
-        borderColor: theme.colors.primary_grey,
-        backgroundColor: 'transparent',
+        backgroundColor: theme.colors.secondary_bg,
+    },
+    filterChipActive: {
+        backgroundColor: theme.colors.primary_text,
     },
     brandLogo: {
-        width: 20,
-        height: 20,
-    },
-    filterActive: {
-        backgroundColor: theme.colors.primary_red,
-        borderColor: theme.colors.primary_red,
+        width: 18,
+        height: 18,
     },
     filterText: {
-        marginBottom: 0,
+        fontSize: 13,
+        fontFamily: theme.fonts.montserrat_regular,
+    },
+    resultsHeader: {
+        marginBottom: theme.spacing.sm,
     },
     listContent: {
         paddingBottom: theme.spacing.xl,
     },
     columnWrapper: {
-        gap: theme.spacing.md,
+        gap: 12,
     },
 });

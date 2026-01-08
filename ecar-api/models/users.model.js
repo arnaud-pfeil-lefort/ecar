@@ -15,6 +15,7 @@ User.init({
     },
     email: {
         type: DataTypes.STRING(55),
+        unique: { msg: "Cet email est déjà utilisé" },
         validate: { isEmail: { msg: "Must be a valid email" } }
     },
     password: {

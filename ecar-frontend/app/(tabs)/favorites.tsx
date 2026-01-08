@@ -25,9 +25,9 @@ export default function FavoritesScreen() {
   return (
     <ScreenContainer>
       <View style={styles.header}>
-        <Typography variant="h1">Favorites</Typography>
+        <Typography variant="h1">Favoris</Typography>
         <Typography variant="body" color={theme.colors.secondary_text}>
-          {favoriteItems.length} {favoriteItems.length === 1 ? 'car' : 'cars'} saved
+          {favoriteItems.length} voiture{favoriteItems.length > 1 ? 's' : ''} sauvegardée{favoriteItems.length > 1 ? 's' : ''}
         </Typography>
       </View>
 
@@ -49,8 +49,8 @@ export default function FavoritesScreen() {
         ListEmptyComponent={
           <EmptyState
             icon="heart-dislike-outline"
-            title="No Favorites Yet"
-            message="Start exploring and save your dream cars here!"
+            title="Aucun favori"
+            message="Explorez et sauvegardez vos voitures préférées ici !"
           />
         }
       />

@@ -12,3 +12,18 @@ export async function findById(idArticle_idOrder) {
 export async function create(data) {
     return OrderDetail.create(data);
 }
+
+export async function update(idArticle_idOrder, data) {
+    const { id_article, id_order } = idArticle_idOrder;
+    const orderDetail = await OrderDetail.findOne({ where: { id_article, id_order } });
+    if (!orderDetail) return null;
+    return orderDetail.update(data);
+}
+
+export async function destroy(idArticle_idOrder) {
+    const { id_article, id_order } = idArticle_idOrder;
+    const orderDetail = await OrderDetail.findOne({ where: { id_article, id_order } });
+    if (!orderDetail) return null;
+    await orderDetail.destroy();
+    return true;
+}
